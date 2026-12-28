@@ -180,6 +180,10 @@ body.home #card{display:contents}
 .simpan{font-size:14px;border:1px solid var(--line);background:#f8fafc;border-radius:10px;padding:10px 12px;margin:0 0 16px}
 .simpan .row,.saved .row{display:flex;gap:8px;flex-wrap:wrap}
 .simpan .btn,.saved .btn{padding:9px 14px;font-size:14px}
+.simpan .bar{flex-wrap:nowrap}
+.tanya{margin-top:12px;padding:12px;border-radius:10px;background:var(--warnbg);border:1px solid #f0d9a8}
+.tanya p{margin:4px 0 10px}
+@media(max-width:480px){.simpan .bar .btn{flex:1 1 auto;padding:9px 8px;font-size:13px;line-height:1.25}}
 .locked input,.locked textarea{background:#eef1f6;color:var(--ink);-webkit-text-fill-color:var(--ink);opacity:1;cursor:not-allowed}
 .locked .choice span{cursor:not-allowed;opacity:.85}
 .lockhint{font-size:12.5px;color:var(--brand2);font-weight:600;margin-top:4px}
@@ -955,7 +959,7 @@ function duaKali(b, teks){
 }
 const isiInti = d => JSON.stringify(Object.keys(d).filter(k => !['ttd_tanggal','_nama'].includes(k) && d[k] !== '' && d[k] !== false && d[k] != null).sort().map(k => [k, d[k]]));
 const adaIsianBelumTersimpan = () => { const s = isiInti(data); return s !== '[]' && !daftar().some(x => isiInti(x.data) === s); };
-function pasangForm(box){
+function pasangForm(box, setelahSimpan){
   const usul = data._nama || [data.ps_nama, data.kj_tanggal && tglID(data.kj_tanggal)].filter(Boolean).join(' - ');
   box.innerHTML = `<div class="saveform"><label class="f">Simpan data dengan nama</label>
     <div class="row"><input type="text" maxlength="60" placeholder="mis. Budi - kecelakaan 27 Desember"><button type="button" class="btn pri">Simpan</button></div>
@@ -974,6 +978,7 @@ function pasangForm(box){
     l.unshift(rec);
     const ok = tulisDaftar(l);
     try { if (ok && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch(e) {}
+    if (ok && setelahSimpan) return setelahSimpan(nama);
     msg.textContent = ok ? `Data "${nama}" tersimpan. Data dapat dibuka kembali melalui Data tersimpan.` : 'Data tidak dapat disimpan di browser ini. Periksa apakah mode penyamaran aktif.';
     const n = document.getElementById('ls'); if (n) n.textContent = `Data tersimpan (${daftar().length})`;
   };
@@ -999,13 +1004,22 @@ function pasangDaftar(box, setelahBuka){
     if (page() === 'home') render(); else { pasangDaftar(box, setelahBuka); document.getElementById('ls').textContent = `Data tersimpan (${daftar().length})`; }
   });
 }
-const simpanBar = () => `<div class="simpan"><div class="row"><button type="button" class="btn sec" id="sv">Simpan data</button><button type="button" class="btn sec" id="ls">Data tersimpan (${daftar().length})</button><button type="button" class="btn sec" id="nw">Data baru</button></div><div id="svbox"></div></div>`;
+const simpanBar = () => `<div class="simpan"><div class="row bar"><button type="button" class="btn sec" id="nw">Data baru</button><button type="button" class="btn sec" id="sv">Simpan data</button><button type="button" class="btn sec" id="ls">Data tersimpan (${daftar().length})</button></div><div id="svbox"></div></div>`;
 function pasangBar(){
   const box = document.getElementById('svbox'); if (!box) return;
   let buka = '';
   const ganti = (apa, isi) => { if (buka === apa) { box.innerHTML = ''; buka = ''; } else { buka = apa; isi(); } };
   document.getElementById('sv').onclick = () => ganti('simpan', () => pasangForm(box));
-  document.getElementById('nw').onclick = e => { if (!adaIsianBelumTersimpan() || duaKali(e.currentTarget, 'Isian belum disimpan. Tekan lagi untuk mengosongkan')) kosongkan(); };
+  document.getElementById('nw').onclick = () => { if (!adaIsianBelumTersimpan()) return kosongkan(); ganti('baru', () => {
+    box.innerHTML = `<div class="tanya" role="alert"><b>Isian ini belum disimpan.</b>
+      <p>Data yang disimpan dapat mempersingkat pengisian formulir. Yakin tidak ingin menyimpannya?</p>
+      <div class="row"><button type="button" class="btn pri" id="nwsimpan">Simpan dulu</button><button type="button" class="btn sec" id="nwlanjut">Lanjut tanpa menyimpan</button></div></div>`;
+    document.getElementById('nwlanjut').onclick = kosongkan;
+    document.getElementById('nwsimpan').onclick = () => pasangForm(box, nama => {
+      kosongkan();
+      document.getElementById('svbox').innerHTML = `<div class="hint" role="status" style="margin-top:10px">Data "${esc(nama)}" tersimpan. Silakan isi data baru.</div>`;
+    });
+  }); };
   document.getElementById('ls').onclick = () => ganti('daftar', () => pasangDaftar(box, render));
 }
 
