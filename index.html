@@ -138,10 +138,11 @@ body.home #card{display:contents}
 .lampir{display:block;font-size:13px}
 .awas .ajak{margin:16px auto 8px;font-size:17px;font-weight:700}
 .awas .lampir{margin:0 0 16px}
-.awas .surel a{display:inline-block;font-size:15px;margin:0}
-.awas .surel .pri{color:#fff}
-.awas .surel .sec{color:var(--ink)}
-@media (pointer:coarse){.surel [data-gmail]{display:none!important}}
+.pilihemail{max-width:520px;margin:0 auto 14px;padding:12px 14px;background:#fff;border:1px solid #f5c2bd;border-radius:10px;color:var(--ink)}
+.pilihemail .surel{margin:10px 0}
+.awas .pilihemail .surel a{font-size:15px;margin:0;background:#fff;color:var(--brand);border:1.5px solid var(--brand)}
+.awas .pilihemail .surel a:hover{background:var(--soft)}
+.awas .pilihemail .lampir{margin:0}
 .awas h3{animation:kedip 1.4s ease-in-out infinite}
 @keyframes kedip{0%,55%,100%{opacity:1}75%,85%{opacity:.1}}
 @media (prefers-reduced-motion:reduce){.awas h3{animation:none}}
@@ -930,10 +931,23 @@ const RESET = '<button class="btn ghost" id="reset">Hapus semua isian</button>';
 const EMAIL_JKK = 'jkkbpjamsostekberau@gmail.com';
 // Email baru dengan penerima, judul, dan kerangka isi. Data pekerja sengaja dikosongkan supaya data orang lain tidak ikut terbawa.
 function tombolEmail(){
-  const judul = encodeURIComponent('Berkas Persyaratan JKK');
+  const ke = encodeURIComponent(EMAIL_JKK), judul = encodeURIComponent('Berkas Persyaratan JKK');
   const isi = encodeURIComponent(['Yth. BPJS Ketenagakerjaan Cabang Berau', '', 'Bersama email ini kami kirimkan berkas persyaratan JKK untuk:', 'Nama Tenaga Kerja : ', 'Nama Perusahaan : ', 'Tgl Kecelakaan : ', '', 'Terima kasih.'].join('\r\n'));
+  const q = `subject=${judul}&body=${isi}`, bawaan = `mailto:${EMAIL_JKK}?${q}`;
+  const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), android = /Android/.test(ua);
+  // iPhone tidak menampilkan pilihan aplikasi untuk tautan email, jadi pilihannya dibuat di sini. Android menampilkannya sendiri.
+  // Di laptop, AccountChooser milik Google menampilkan pilihan akun sebelum membuka email baru.
+  const gmailWeb = 'https://accounts.google.com/AccountChooser?continue=' + encodeURIComponent(`https://mail.google.com/mail/?view=cm&fs=1&to=${ke}&su=${judul}&body=${isi}`);
+  const outlookWeb = `https://outlook.office.com/mail/deeplink/compose?to=${ke}&${q}`; // Outlook akun kantor (Microsoft 365)
+  const pilihan = ios ? [['Gmail', `googlegmail:///co?to=${ke}&${q}`], ['Outlook', `ms-outlook://compose?to=${ke}&${q}`], ['Yahoo Mail', `ymail://mail/compose?to=${ke}&${q}`], ['Mail / aplikasi bawaan', bawaan]]
+    : android ? [['Pilih aplikasi email', bawaan]] : [['Gmail (pilih akun)', gmailWeb], ['Outlook kantor (web)', outlookWeb], ['Aplikasi Outlook / email di komputer', bawaan]];
+  const petunjuk = ios ? 'Pilih aplikasi yang sudah terpasang di iPhone Anda. '
+    : android ? 'Jika muncul pilihan aplikasi, pilih Gmail, Outlook, atau aplikasi email lain yang Anda gunakan. ' : '<b>Gmail:</b> pilih akun pengirim pada halaman Google yang terbuka. <b>Outlook kantor:</b> gunakan akun Microsoft 365 perusahaan.';
   return `<p class="ajak">Berkas sudah lengkap? Segera kirim ke email.</p>
-    <div class="surel"><a class="btn pri" data-email href="mailto:${EMAIL_JKK}?subject=${judul}&amp;body=${isi}">✉ Buat email</a><a class="btn sec" data-gmail href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=${encodeURIComponent(EMAIL_JKK)}&amp;su=${judul}&amp;body=${isi}" target="_blank" rel="noopener">Buka di Gmail (web)</a></div>
+    <div class="surel"><button type="button" class="btn pri" id="buatemail" aria-expanded="false" aria-controls="pilihemail">✉ Buat email</button></div>
+    <div class="pilihemail" id="pilihemail" hidden><b>Buka dengan:</b>
+      <div class="surel">${pilihan.map(([n, u]) => `<a class="btn" data-surel="${n}" href="${esc(u)}"${/^https/.test(u) ? ' target="_blank" rel="noopener"' : ''}>${n}</a>`).join('')}</div>
+      <small class="lampir">${petunjuk}${ios || android ? '<b>Punya beberapa akun?</b> Setelah email baru terbuka, ketuk alamat pada baris <b>Dari (From)</b> untuk memilih akun pengirim.' : ''}</small></div>
     <small class="lampir"><b>Berkas belum terlampir otomatis.</b> Lampirkan semua file persyaratan sebelum menekan kirim.</small>`;
 }
 // ---------------- Simpan data dengan nama (di browser perangkat ini saja) ----------------
@@ -1048,6 +1062,10 @@ function renderHome(){
   }
   card.querySelectorAll('[data-jenis]').forEach(el => { el.onclick = () => pilihSyarat(el.dataset.jenis); });
   pilihSyarat(jenisSyarat);
+  document.getElementById('buatemail').onclick = e => {
+    const kotak = document.getElementById('pilihemail');
+    kotak.hidden = !kotak.hidden; e.currentTarget.setAttribute('aria-expanded', !kotak.hidden);
+  };
   document.getElementById('tpl').onclick = () => {
     saveFile('Template Kronologis Kejadian.docx', getForm(TPL_KRONO), 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
     document.getElementById('tplmsg').textContent = 'Template diunduh. Periksa folder Download.';
