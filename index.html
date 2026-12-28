@@ -51,6 +51,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #9cc3ef;border-color:v
 .choice input:checked+span{border-color:var(--brand);background:var(--soft);font-weight:600;box-shadow:inset 0 0 0 1px var(--brand)}
 .choice input:focus-visible+span{outline:2px solid #9cc3ef}
 .choices.col{flex-direction:column}
+.choice small{display:block;font-size:13px;font-weight:400;color:var(--muted);margin-top:2px}
 .inline{display:flex;gap:8px;align-items:center}
 .inline .pre{font-weight:600;color:var(--muted)}
 .note{background:var(--warnbg);border:1px solid #f5d9a8;color:#6b4206;padding:10px 12px;border-radius:9px;font-size:13.5px;margin-top:6px}
@@ -85,13 +86,28 @@ body.home header .wrap{display:grid;grid-template-columns:1.25fr 1fr;align-items
 body.home header .photo{display:block;width:100%;height:auto}
 body.home header .txt{padding:18px 22px 24px}
 body.home header p{display:none}
-.place{font-size:20px;font-weight:800;letter-spacing:.16em;line-height:1.1;margin-top:8px}
-body.home .place{font-size:44px;margin-bottom:8px}
+body.home header h1{font-size:clamp(24px,7vw,32px);line-height:1.2;margin:10px 0 0;text-wrap:balance}
 body.home main{grid-template-columns:1.25fr 1fr;margin-top:18px;align-items:start}
 body.home nav.steps{display:none}
 body.home #card{display:contents}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
 .panel h2{margin:0 0 12px;font-size:20px}
+.alur,.simpanan{grid-column:1/-1}
+.alur ol{list-style:none;margin:0;padding:0}
+.alur ol>li{position:relative;padding:4px 0 24px 50px;font-size:15px;color:var(--muted)}
+.alur ol>li:last-child{padding-bottom:0}
+.alur ol>li>i{position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--brand);color:#fff;font-style:normal;font-weight:700}
+.alur ol>li:not(:last-child)::before{content:"";position:absolute;left:16px;top:38px;bottom:4px;width:2px;background:#b9d8c6}
+.alur ol>li:not(:last-child)::after{content:"";position:absolute;left:13px;bottom:5px;width:8px;height:8px;border:solid #7fb798;border-width:2px 2px 0 0;transform:rotate(135deg)}
+.alur ol>li>b{display:block;color:var(--ink);font-size:17px;line-height:1.3;margin-bottom:4px}
+.alur .menu{margin-top:12px;max-width:440px}
+.alur .req{margin-top:12px;color:var(--ink);display:grid;grid-template-columns:1fr 1.25fr;gap:16px 24px;align-items:start}
+.alur .req .menu,.alur .req h3:first-child{margin-top:0}
+.alur .req .here .menu{margin-top:10px}
+.alur li strong{color:var(--err)}
+.alur .awas{margin-top:20px;background:#fef3f2;border:1px solid #f5c2bd;border-top:5px solid var(--err);border-radius:10px;padding:18px 20px 20px;font-size:15px;color:#7a1c14;text-align:center}
+@media (max-width:820px){.alur .req{grid-template-columns:1fr}}
+@media (max-width:480px){.alur .awas{padding:16px 10px 18px}.alur .req,.alur .menu{margin-left:-50px;position:relative;z-index:1}.alur .req .menu{margin-left:0}.alur .req,.alur ol>li>.menu{background:var(--card);padding:4px 0}}
 .req h3{margin:16px 0 6px;font-size:13px;font-weight:600;color:var(--muted)}
 .req .here+h3{margin-top:18px}
 .req ul{list-style:none;margin:0;padding:0}
@@ -105,10 +121,28 @@ body.home #card{display:contents}
 .tpl{display:block;margin-top:8px;background:#fff;border:1.5px solid var(--brand2);color:var(--brand2);border-radius:9px;padding:9px 14px;font:inherit;font-size:14px;font-weight:600;text-align:left;cursor:pointer}
 .tpl:hover{background:#eef5ff}
 .req li .hint{display:block}
-.send{margin-top:16px;background:var(--warnbg);border:1px solid #f5d9a8;color:#6b4206;border-radius:10px;padding:12px 14px;font-size:15px}
-.send p{margin:0 0 6px}.send p:last-child{margin:0}
-.send .due{display:block;margin:8px 0;font-size:24px;line-height:1.2;font-weight:800;color:var(--err);font-feature-settings:"calt" 0}
-.send a{color:#0a4f94;font-weight:600;overflow-wrap:anywhere}
+.awas h3{margin:0 0 8px;font-size:20px;color:var(--err)}
+.awas h3{animation:kedip 1.4s ease-in-out infinite}
+@keyframes kedip{0%,55%,100%{opacity:1}75%,85%{opacity:.1}}
+@media (prefers-reduced-motion:reduce){.awas h3{animation:none}}
+.awas .tks{font-size:21px;font-style:italic;font-weight:600}
+.awas p{margin:0 auto 12px;max-width:780px;text-wrap:balance}.awas p:last-child{margin-bottom:0}
+.awas .due{display:block;margin:8px 0;font-size:24px;line-height:1.2;font-weight:800;color:var(--err);font-feature-settings:"calt" 0}
+.awas a{display:inline-block;font-size:clamp(13px,4vw,17px);margin-top:2px;color:#0a4f94;font-weight:600;overflow-wrap:anywhere}
+.simpan{font-size:14px;border:1px solid var(--line);background:#f8fafc;border-radius:10px;padding:10px 12px;margin:0 0 16px}
+.simpan .row,.saved .row{display:flex;gap:8px;flex-wrap:wrap}
+.simpan .btn,.saved .btn{padding:9px 14px;font-size:14px}
+.locked input,.locked textarea{background:#eef1f6;color:var(--ink);-webkit-text-fill-color:var(--ink);opacity:1;cursor:not-allowed}
+.locked .choice span{cursor:not-allowed;opacity:.85}
+.lockhint{font-size:12.5px;color:var(--brand2);font-weight:600;margin-top:4px}
+.saveform{margin-top:10px}
+.saveform .row input{flex:1 1 200px;width:auto}
+.saved{list-style:none;margin:10px 0 0;padding:0}
+.saved li{border-top:1px solid var(--line);padding:10px 0;display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.saved li:first-child{border-top:0}
+.saved b{display:block;overflow-wrap:anywhere}
+.saved small{color:var(--muted)}
+body.home .panel.simpanan{grid-column:1/-1}
 main.solo{grid-template-columns:1fr;max-width:760px}
 main.solo nav.steps{display:none}
 .menu{display:grid;gap:14px}
@@ -154,20 +188,19 @@ main.solo nav.steps{display:none}
 </svg>
   <div class="txt">
     <div class="top"><small>Persyaratan &amp; Formulir JKK</small><span class="author">prompted by : prs.prr</span></div>
-    <div class="place">BERAU</div>
     <h1>Laporan Kasus Kecelakaan Kerja Tahap I &amp; II</h1>
-    <p>Cukup isi sekali. Data yang sama dipakai untuk tiga dokumen: <b>3 KK 1</b> (Tahap I, terisi lengkap), <b>3a KK 2</b> (Tahap II, segmen kepesertaan, bagian 1, 2, 3 dan blok penandatangan), dan <b>Surat Pernyataan PLKK</b>. Tahap I wajib dilaporkan dalam <b>2 × 24 jam</b> sejak kecelakaan terjadi.</p>
+    <p>Data yang sama dipakai untuk tiga dokumen: <b>3 KK 1</b>, <b>3a KK 2</b>, dan <b>Surat Pernyataan PLKK</b>.</p>
   </div>
 </div></header>
 
 <noscript><div style="max-width:980px;margin:16px auto;padding:14px 16px;background:#fff7e6;border:1px solid #f5d9a8;border-radius:10px;color:#6b4206;font-size:15px">
-<b>Aplikasi ini belum bisa jalan di sini.</b> Di iPhone dan iPad, file ini cuma tampil sebagai pratinjau, jadi formulirnya tidak muncul. Buka file ini di <b>laptop atau komputer</b> lewat Chrome, Edge, Safari, atau Firefox. Kalau sudah di laptop, aktifkan JavaScript di browser.</div></noscript>
+<b>Aplikasi ini belum bisa jalan di sini.</b> Di iPhone dan iPad, file ini hanya tampil sebagai pratinjau, jadi formulirnya tidak muncul. Buka file ini di <b>laptop atau komputer</b> lewat Chrome, Edge, Safari, atau Firefox. Jika sudah di laptop, aktifkan JavaScript di browser.</div></noscript>
 <div id="inapp" hidden style="max-width:980px;margin:16px auto 28px;padding:0 16px"><div class="note"><b>Anda membuka halaman ini dari dalam aplikasi lain.</b> Unduhan PDF sering diblokir di sini. Ketuk menu ⋮ atau ⋯ lalu pilih “Buka di Chrome” atau “Buka di Safari”.</div></div>
 <main>
   <nav class="steps" id="nav"><div class="progress"><i id="bar"></i></div></nav>
   <section class="card" id="card"></section>
 </main>
-<p class="footer-note">Semua data diproses di perangkat Anda sendiri. Laporan awal baru terkirim kalau Anda sendiri menekan kirim di WhatsApp; formulir PDF tidak dikirim ke mana pun. Draf disimpan otomatis di browser perangkat ini saja; tekan “Hapus semua isian” untuk membersihkannya.</p>
+<p class="footer-note">Semua data diproses di perangkat Anda sendiri. Laporan awal hanya terkirim jika Anda menekan kirim di WhatsApp; formulir PDF tidak dikirim ke mana pun. Draf disimpan otomatis di browser perangkat ini saja; tekan “Hapus semua isian” untuk membersihkannya. Data yang disimpan dengan nama dapat dihapus melalui Data tersimpan.</p>
 
 <script>!function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"function"==typeof define&&define.amd?define(["exports"],e):e((t=t||self).PDFLib={})}(this,(function(t){"use strict";
 /*! *****************************************************************************
@@ -321,9 +354,12 @@ async function fillForm3KK1(PDFLib, pdfBytes, d, sig) {
   }
   if (d.ps_jenis || d.ps_jabatan) {
     wipe(204.4, 392, 280.1);
-    put(d.ps_jenis || '-', 205.4, 280.1, 98);
-    put('/', 304.5, 280.1, 5);
-    put(d.ps_jabatan || '-', 310, 280.1, 81);
+    if (!d.ps_jabatan) put(d.ps_jenis, 205.4, 280.1, 185);
+    else {
+      put(d.ps_jenis || '-', 205.4, 280.1, 98);
+      put('/', 304.5, 280.1, 5);
+      put(d.ps_jabatan, 310, 280.1, 81);
+    }
   }
 
   // ---------- 3. Upah ----------
@@ -383,7 +419,11 @@ async function fillForm3KK1(PDFLib, pdfBytes, d, sig) {
     if (lines.length > maxLines) {
       needAttach = true;
       lines = lines.slice(0, maxLines);
-      lines[maxLines - 1] = lines[maxLines - 1].replace(/\s*\S*$/, '') + ' ... (lanjutan di lampiran)';
+      const ekor = ' ... (lanjutan di lampiran)';
+      let akhir = lines[maxLines - 1];
+      do akhir = akhir.replace(/\s*\S*$/, '');
+      while (akhir && font.widthOfTextAtSize(akhir + ekor, size) > box.w);
+      lines[maxLines - 1] = akhir + ekor;
     }
     lines.forEach((ln, i) => page.drawText(ln, { x: box.x, y: H - box.top - size - i * lh, size, font, color: INK }));
   }
@@ -511,9 +551,12 @@ async function fillForm3aKK2(PDFLib, pdfBytes, d, sig) {
   field(d.ps_nik, 199.9, 410, 226.0);
   if (d.ps_jenis || d.ps_jabatan) {
     wipe(199.9, 402, 233.7);
-    put(d.ps_jenis || '-', 200.9, 233.7, 73);
-    put('/', 276.4, 233.7, 5);
-    put(d.ps_jabatan || '-', 282, 233.7, 118);
+    if (!d.ps_jabatan) put(d.ps_jenis, 200.9, 233.7, 200);
+    else {
+      put(d.ps_jenis || '-', 200.9, 233.7, 73);
+      put('/', 276.4, 233.7, 5);
+      put(d.ps_jabatan, 282, 233.7, 118);
+    }
   }
 
   // ---------- 3. Tanggal kecelakaan & waktu PMI ----------
@@ -637,16 +680,16 @@ const getForm = b64 => Uint8Array.from(atob(b64), c => c.charCodeAt(0));
 const STEPS = [
   { id:'segmen', title:'Segmen Kepesertaan', sub:'Pilih segmen kepesertaan pekerja yang mengalami kecelakaan.', fields:[
     {k:'segmen', type:'radio', label:'Segmen kepesertaan', req:true, opts:[
-      ['PU','Penerima Upah (PU)'],['BPU','Bukan Penerima Upah (BPU)'],['JAKON','Jasa Konstruksi (JAKON)'],['PMI','Pekerja Migran Indonesia (PMI)']], col:true},
+      ['PU','Penerima Upah (PU)','Pekerja yang digaji oleh perusahaan.'],['BPU','Bukan Penerima Upah (BPU)','Pekerja yang membayar iuran BPJS Ketenagakerjaan secara mandiri.'],['JAKON','Jasa Konstruksi (JAKON)','Pekerja konstruksi.'],['PMI','Pekerja Migran Indonesia (PMI)','Pekerja migran Indonesia.']], col:true},
   ]},
   { id:'pk', title:'Data Pemberi Kerja', sub:'Bagian 1 — Pemberi Kerja / Wadah / Mitra / Pelaksana Penempatan.', fields:[
-    {k:'pk_nama', label:'Nama pemberi kerja / wadah / mitra / pelaksana penempatan', req:true, full:true},
-    {k:'pk_npp', label:'NPP / NPW / Nomor Proyek', req:true},
-    {k:'pk_kontak', label:'Nama kontak personil', req:true},
+    {k:'pk_nama', label:'Nama Perusahaan / Wadah / Mitra / Pelaksana Penempatan', req:true, full:true},
+    {k:'pk_npp', label:'Nomor Pendaftaran Perusahaan (Khusus PU) / Nomor Pendaftaran Wadah (Khusus BPU) / Nomor Proyek (Khusus Jakon)', req:true, hint:'Untuk PMI, isi dengan tanda strip ( - ).'},
+    {k:'pk_kontak', label:'Nama HRD/Penanggung Jawab', req:true},
     {k:'pk_alamat', label:'Alamat', req:true, full:true, max:70},
     {k:'pk_kode', label:'Kode area telepon', type:'tel', ph:'mis. 0411', max:6},
     {k:'pk_telp', label:'No. telepon kantor', type:'tel'},
-    {k:'pk_hp', label:'No. HP', type:'tel', req:true},
+    {k:'pk_hp', label:'No. HP HRD/Penanggung Jawab', type:'tel', req:true},
     {k:'pk_email', label:'Alamat email', type:'email', req:true},
   ]},
   { id:'ps', title:'Data Peserta', sub:'Bagian 2 — Data pekerja yang mengalami kecelakaan.', fields:[
@@ -657,8 +700,7 @@ const STEPS = [
     {k:'ps_lahir', label:'Tanggal lahir', type:'date', req:true},
     {k:'ps_telp', label:'No. telepon peserta', type:'tel'},
     {k:'ps_alamat', label:'Alamat domisili', req:true, full:true, type:'textarea-s', max:110, hint:'Maks. ±110 karakter agar muat di 2 baris formulir.'},
-    {k:'ps_jenis', label:'Jenis pekerjaan', req:true},
-    {k:'ps_jabatan', label:'Jabatan', req:true},
+    {k:'ps_jenis', label:'Jabatan', req:true}, // satu isian untuk baris "Jenis Pekerjaan/jabatan" di PDF
   ]},
   { id:'upah', title:'Upah Peserta', sub:'Bagian 3 — Upah yang diterima peserta pada saat terjadi kecelakaan kerja / PAK.', fields:[
     {k:'upah', label:'Besaran upah (Rp)', type:'money', req:true},
@@ -666,8 +708,8 @@ const STEPS = [
     {k:'_n_upah', type:'note', show:d=>d.upah_per==='borongan', text:'Untuk pekerja borongan, upah sebulan = rata-rata upah 3 bulan terakhir.'},
   ]},
   { id:'kj', title:'Tempat & Waktu Kejadian', sub:'Bagian 4 — Di mana dan kapan kecelakaan terjadi.', fields:[
-    {k:'tempat', type:'radio', label:'Tempat kejadian kecelakaan', req:true, opts:[['dalam','Dalam lokasi kerja'],['luar','Luar lokasi kerja'],['lalulintas','Lalu-lintas']]},
-    {k:'_n_ll', type:'note', show:d=>d.tempat==='lalulintas', text:'Kecelakaan lalu-lintas: lampirkan Laporan Polisi atau kronologis kejadian yang diketahui 2 orang saksi.'},
+    {k:'tempat', type:'radio', label:'Tempat kejadian kecelakaan', req:true, opts:[['dalam','Dalam lokasi kerja'],['luar','Luar lokasi kerja'],['lalulintas','Lalu lintas']]},
+    {k:'_n_ll', type:'note', show:d=>d.tempat==='lalulintas', text:'Kecelakaan lalu lintas: lampirkan Laporan Polisi atau kronologis kejadian yang diketahui 2 orang saksi.'},
     {k:'kj_alamat', label:'Alamat tempat kejadian kecelakaan', req:true, full:true, type:'textarea-s', max:120},
     {k:'kj_tanggal', label:'Tanggal kecelakaan', type:'date', req:true},
     {k:'kj_jam', label:'Jam kecelakaan', type:'time', req:true},
@@ -686,16 +728,10 @@ const STEPS = [
     {k:'akibat_meninggal', type:'check', label:'Meninggal dunia'},
     {k:'_akibat', type:'needOne', keys:['akibat_cedera','akibat_meninggal'], msg:'Pilih minimal satu akibat yang diderita.'},
     {k:'faskes', type:'radio', label:'Jenis fasilitas kesehatan pertolongan pertama', req:true, col:true, full:true, opts:[
-      ['plkk','Jaringan PLKK (Pusat Layanan Kecelakaan Kerja)'],['rs','Rumah Sakit / Klinik / Puskesmas tidak kerjasama'],['lain','Lain-lain']]},
+      ['plkk','Jaringan PLKK (Pusat Layanan Kecelakaan Kerja)'],['rs','Rumah Sakit / Klinik / Puskesmas yang tidak bekerja sama'],['lain','Lain-lain']]},
     {k:'faskes_nama', label:'Sebutkan nama faskes (opsional)', show:d=>!!d.faskes, full:true, max:40},
     {k:'transport', type:'radio', label:'Transportasi pada pertolongan pertama (opsional)', opts:[['laut','Laut'],['udara','Udara'],['darat','Darat / sungai / danau']]},
     {k:'transport_ket', label:'Sebutkan transportasi darat/sungai/danau (opsional)', show:d=>d.transport==='darat', ph:'mis. ambulans, mobil perusahaan', max:40},
-  ]},
-  { id:'syr', title:'Persyaratan', sub:'Bagian 8 — Centang dokumen yang dilampirkan.', fields:[
-    {k:'syarat_kartu', type:'check', label:'Fotokopi Kartu Peserta BPJS Ketenagakerjaan'},
-    {k:'syarat_ktp', type:'check', label:'Fotokopi KTP (WNI) / Paspor (WNA)'},
-    {k:'syarat_jakon', type:'check', label:'Formulir Pendaftaran Proyek Jasa Konstruksi + bukti bayar iuran terakhir (khusus JAKON)', show:d=>d.segmen==='JAKON'},
-    {k:'syarat_lain', type:'check', label:'Dokumen pendukung lain'},
   ]},
   { id:'ttd', title:'Pernyataan & Penandatangan', sub:'Data pejabat perusahaan yang menandatangani laporan.', fields:[
     {k:'_pern', type:'info', full:true, text:'Dengan ini saya menyatakan bahwa data dan keterangan yang saya sampaikan kepada BPJS Ketenagakerjaan adalah benar dan bersedia memberikan informasi perkembangan kondisi Peserta paling lama 14 (empat belas) hari kerja apabila diminta. Apabila data yang diberikan tidak benar, saya bersedia bertanggung jawab sesuai peraturan perundangan yang berlaku.'},
@@ -713,34 +749,69 @@ const STEPS = [
 // ---------------- Laporan awal (teks WhatsApp ke rumah sakit) ----------------
 // Kunci isian sengaja sama dengan STEPS, jadi datanya langsung terpakai di Generate Formulir.
 const WA_NUMBER = NOMOR_WA.replace(/\D/g, '').replace(/^0/, '62'); // nomornya diatur di baris paling atas file
+// Tepat 16 angka = NIK, selain itu = No. Paspor (spasi, titik, dan strip diabaikan).
+function idTK(){
+  const v = String(data.ps_nik||'').trim(), rapat = v.replace(/[\s.\-]/g,'');
+  return /^\d{16}$/.test(rapat) ? { label:'NIK', nilai:rapat } : { label:'No. Paspor', nilai:v, angka:/^\d+$/.test(rapat) ? rapat.length : 0 };
+}
+function idInfo(){
+  const d = idTK();
+  if (!d.nilai) return '';
+  if (d.label === 'NIK') return '✓ Terbaca sebagai <b>NIK</b> (16 angka).';
+  return 'Terbaca sebagai <b>No. Paspor</b>.' + (d.angka ? ` <span style="color:var(--err)">NIK wajib 16 angka.</span>` : '');
+}
 const AWAL = [
-  {k:'ps_nama', label:'Nama', req:true, full:true, hint:'Nama Tenaga Kerja yang mengalami kecelakaan.'},
-  {k:'ps_nik', label:'NIK', req:true, hint:'NIK Tenaga Kerja yang mengalami kecelakaan.'},
+  {k:'ps_nama', label:'Nama', req:true, full:true, hint:'Nama Tenaga Kerja yang mengalami kecelakaan. <b>Wajib sesuai dengan KTP.</b>'},
+  {k:'ps_nik', label:'NIK/No. Paspor', req:true, hint:'NIK/No. Paspor Tenaga Kerja yang mengalami kecelakaan.', live: () => idInfo()},
   {k:'ps_jenis', label:'Pekerjaan/Jabatan', req:true, hint:'Pekerjaan/jabatan Tenaga Kerja yang mengalami kecelakaan.'},
   {k:'kj_tanggal', label:'Tgl kejadian Kecelakaan', type:'date', req:true},
   {k:'kj_jam', label:'Jam kejadian Kecelakaan', type:'time', req:true},
+  {k:'_n_48', type:'deadline', full:true},
   {k:'kj_alamat', label:'Lokasi kejadian Kecelakaan', req:true, full:true, type:'textarea-s', max:120},
-  {k:'kronologis', label:'Kronologis', type:'textarea', req:true, full:true},
-  {k:'akibat_bagian', label:'Bagian tubuh cedera', req:true, full:true, max:40},
+  {k:'akibat_bagian', label:'Bagian tubuh cedera', req:true, full:true, max:40, ph:'mis. tangan kanan'},
+  {k:'_kr', type:'krhead', full:true},
+  {k:'kr_situasi', type:'radio', label:'Kecelakaan terjadi saat Tenaga Kerja sedang', req:true, full:true, opts:[
+    ['berangkat','Berangkat kerja'],['bekerja','Bekerja'],['istirahat','Istirahat'],['pulang','Pulang kerja'],['dinas','Perjalanan dinas']]},
+  {k:'kr_kegiatan', label:'Sedang melakukan kegiatan apa?', type:'textarea-s', req:true, full:true, max:150, hint:'Contoh: menurunkan barang dari truk'},
+  {k:'kr_kejadian', label:'Apa yang terjadi sampai cedera?', type:'textarea-s', req:true, full:true, max:200, hint:'Contoh: terpeleset dan jatuh'},
+  {k:'_krprev', type:'krprev', full:true},
   {k:'faskes_nama', label:'Nama PLKK', req:true, max:40, hint:'PLKK = Pusat Layanan Kecelakaan Kerja, yaitu Rumah Sakit tujuan.'},
-  {k:'rujuk_tanggal', label:'Tgl rujuk berobat PLKK', type:'date', req:true, hint:'Tanggal berobat ke Rumah Sakit tujuan (PLKK).'},
+  {k:'rujuk_tanggal', label:'Tanggal Berobat ke PLKK', type:'date', req:true, hint:'Tanggal berobat ke Rumah Sakit tujuan (PLKK).'},
 ];
 const AWAL_NOTE = '<b>Laporan awal ini hanya untuk notifikasi ke rumah sakit.</b> Setelah mengirimnya, Anda tetap harus lanjut ke <b>Generate Formulir</b> dan melengkapi berkas lainnya.';
 const tglID = iso => { const [y,m,d] = iso.split('-').map(Number); return `${d} ${['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'][m-1]} ${y}`; };
+// Merangkai kronologis dari isian: jawaban dirapikan dulu supaya kalimatnya tetap wajar.
+const SITUASI = { berangkat:'dalam perjalanan berangkat kerja, tepatnya di', bekerja:'bekerja di', istirahat:'beristirahat di', pulang:'dalam perjalanan pulang kerja, tepatnya di', dinas:'dalam perjalanan dinas, tepatnya di' };
+function rapikan(v, buang){
+  let s = String(v||'').replace(/\s+/g,' ').trim().replace(/[\s.,;:!]+$/,'');
+  for (let lama; buang && lama !== s; ) { lama = s; s = s.replace(buang,''); }
+  // Huruf besar di awal dikecilkan, kecuali singkatan seperti "APD".
+  return /^[A-Z][a-z]/.test(s) || /^[A-Z] /.test(s) ? s[0].toLowerCase() + s.slice(1) : s;
+}
+function narasi(){
+  if (AWAL.some(f => /^(ps_nama|ps_jenis|kj_|akibat_bagian|kr_)/.test(f.k) && !fieldOK(f))) return '';
+  const polos = k => String(data[k]).replace(/\s+/g,' ').trim().replace(/[\s.,;:]+$/,'');
+  const hari = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'][new Date(data.kj_tanggal + 'T12:00').getDay()];
+  const kegiatan = rapikan(data.kr_kegiatan, /^(saat itu|ketika itu|sedang|lagi|saat|ketika)\s+/i);
+  const kejadian = rapikan(data.kr_kejadian, /^(lalu|kemudian|terus|dan|akhirnya)[\s,]+/i);
+  const bagian = rapikan(data.akibat_bagian, /^(cedera|luka)\s+(pada|di)\s+|^(pada|di)\s+/i);
+  return `Pada hari ${hari}, ${tglID(data.kj_tanggal)} pukul ${data.kj_jam.replace(':','.')}, ${polos('ps_nama')} (${polos('ps_jenis')}) sedang ${SITUASI[data.kr_situasi]} ${polos('kj_alamat').replace(/^di\s+/i,'')}. Saat itu yang bersangkutan sedang ${kegiatan}, lalu ${kejadian}, sehingga mengalami cedera pada ${bagian}.`;
+}
+const krPrevHTML = () => { const n = narasi(); return n ? `<b>Hasil kronologis (mohon periksa kesesuaiannya)</b><br>${esc(n)}` : 'Kronologis akan tersusun otomatis di sini setelah isian di atas lengkap.'; };
 const awalText = () => { const t = k => String(data[k]||'').trim(); return `Laporan awal kejadian kecelakaan kerja
 
 Nama : ${t('ps_nama')}
-NIK : ${t('ps_nik')}
-Pekerjaan/Jabatan : ${t('ps_jenis')}
-Tgl kejadian Kecelakaan : ${tglID(t('kj_tanggal'))}
-Jam kejadian Kecelakaan : ${t('kj_jam')}
-Lokasi kejadian Kecelakaan : ${t('kj_alamat')}
-Kronologis : ${t('kronologis')}
+${idTK().label} : ${idTK().nilai}
+Pekerjaan : ${t('ps_jenis')}
+Tgl Kecelakaan : ${tglID(t('kj_tanggal'))}
+Jam Kecelakaan : ${t('kj_jam')}
+Lokasi Kecelakaan : ${t('kj_alamat')}
 Bagian tubuh cedera : ${t('akibat_bagian')}
+Kronologis : ${narasi()}
 Nama PLKK : ${t('faskes_nama')}
-Tgl rujuk berobat PLKK : ${tglID(t('rujuk_tanggal'))}
+Tanggal Berobat ke PLKK : ${tglID(t('rujuk_tanggal'))}
 
-dengan ini saya menyatakan bersedia untuk melengkapi berkas sesuai ketentuan yaitu 2x24 jam sejak saya mengirimkan laporan awal ini. Bila berkas tidak dilengkapi sesuai ketentuan, maka saya bersedia menjadi penjamin untuk biaya yang ditagihkan ke rumah sakit.`; };
+dengan ini saya menyatakan bersedia untuk melengkapi berkas sesuai ketentuan yaitu maksimal 2x24 jam setelah kecelakaan. Bila berkas tidak dilengkapi sesuai ketentuan, maka saya bersedia menjadi penjamin untuk biaya yang ditagihkan ke rumah sakit.`; };
 
 // ---------------- State ----------------
 const KEY = 'form3kk1-3akk2-draft-v1';
@@ -770,7 +841,18 @@ function renderNav(){
   document.getElementById('bar').style.width = (done/(STEPS.length-1)*100)+'%';
 }
 
+// Laporan awal: batas kirim berkas, dihitung dari waktu kecelakaan (tampil di web saja, tidak ikut teks WhatsApp).
+function awalDeadlineHTML(){
+  if (!data.kj_tanggal) return '';
+  if (!data.kj_jam) return '<div class="info">Isi jam kejadian untuk melihat batas waktu pengiriman berkas.</div>';
+  const t = new Date(`${data.kj_tanggal}T${data.kj_jam}`);
+  if (isNaN(t)) return '';
+  const end = new Date(t.getTime() + 48*3600*1000), late = Date.now() > end.getTime();
+  const s = end.toLocaleString('id-ID', {dateStyle:'full', timeStyle:'short'});
+  return `<div class="${late?'note':'info'}">${late ? `⚠ Batas pengiriman berkas 2 × 24 jam setelah kecelakaan sudah lewat (<b>${s}</b>). Segera kirim berkasnya.` : `Berkas persyaratan harus dikirim paling lambat <b>${s}</b> (2 × 24 jam setelah kecelakaan).`}</div>`;
+}
 function deadlineHTML(){
+  if (page() === 'awal') return awalDeadlineHTML();
   if (!data.kj_tanggal) return '';
   const t = new Date(`${data.kj_tanggal}T${data.kj_jam||'00:00'}`);
   if (isNaN(t)) return '';
@@ -787,10 +869,12 @@ function fieldHTML(f){
   const hint = f.hint ? `<div class="hint">${f.hint}</div>` : '';
   switch(f.type){
     case 'radio': return `<div class="fld ${f.full||f.col?'full':''}" data-k="${f.k}"><label class="f">${f.label}${req}</label>
-      <div class="choices ${f.col?'col':''}">${f.opts.map(([val,lab])=>`<label class="choice"><input type="radio" name="${f.k}" value="${val}" ${v===val?'checked':''}><span>${lab}</span></label>`).join('')}</div>${hint}<div class="errmsg">Pilih salah satu.</div></div>`;
+      <div class="choices ${f.col?'col':''}">${f.opts.map(([val,lab,ket])=>`<label class="choice"><input type="radio" name="${f.k}" value="${val}" ${v===val?'checked':''}><span>${lab}${ket?`<small>${ket}</small>`:''}</span></label>`).join('')}</div>${hint}<div class="errmsg">Pilih salah satu.</div></div>`;
     case 'check': return `<div class="fld full" data-k="${f.k}"><div class="choices"><label class="choice"><input type="checkbox" name="${f.k}" ${v?'checked':''}><span>${v?'☑':'☐'} ${f.label}${req}</span></label></div><div class="errmsg">Wajib dicentang.</div></div>`;
     case 'note': return `<div class="full note">${f.text}</div>`;
     case 'info': return `<div class="full info">${f.text}</div>`;
+    case 'krhead': return '<div class="full" id="krhead"><h3 style="margin:8px 0 2px;font-size:16px">Kronologis</h3><div class="hint" style="margin:0">Jawab 3 pertanyaan berikut. Tanggal, jam, jabatan, lokasi, dan bagian tubuh cedera diambil dari isian di atas.</div></div>';
+    case 'krprev': return `<div class="full info" id="krprev">${krPrevHTML()}</div>`;
     case 'needOne': return `<div class="fld full" data-k="${f.k}"><div class="errmsg">${f.msg}</div></div>`;
     case 'deadline': return `<div class="full" id="deadline">${deadlineHTML()}</div>`;
     case 'sig': return `<div class="full"><label class="f">Gambar tanda tangan / stempel (opsional)</label>
@@ -804,7 +888,7 @@ function fieldHTML(f){
     case 'textarea-s': return `<div class="fld ${wrapCls}" data-k="${f.k}"><label class="f">${f.label}${req}</label>
       <textarea name="${f.k}" style="min-height:64px" ${f.max?`maxlength="${f.max}"`:''}>${esc(v)}</textarea>${hint}${f.max?`<div class="counter" data-c="${f.k}">${(v||'').length}/${f.max}</div>`:''}${err}</div>`;
     default: return `<div class="fld ${wrapCls}" data-k="${f.k}"><label class="f">${f.label}${req}</label>
-      <input type="${f.type||'text'}" name="${f.k}" value="${esc(v)}" ${f.ph?`placeholder="${f.ph}"`:''} ${f.max?`maxlength="${f.max}"`:''}>${hint}${err}</div>`;
+      <input type="${f.type||'text'}" name="${f.k}" value="${esc(v)}" ${f.ph?`placeholder="${f.ph}"`:''} ${f.max?`maxlength="${f.max}"`:''}>${hint}${f.live?`<div class="hint" data-live="${f.k}">${f.live()}</div>`:''}${err}</div>`;
   }
 }
 
@@ -816,50 +900,163 @@ const BACK = '<button type="button" class="back" id="back">← Kembali ke piliha
 const RESET = '<button class="btn ghost" id="reset">Hapus semua isian</button>';
 
 const EMAIL_JKK = 'jkkbpjamsostekberau@gmail.com';
+// ---------------- Simpan data dengan nama (di browser perangkat ini saja) ----------------
+const SIMPAN_KEY = 'kk1-data-tersimpan-v1';
+const SIMPAN_NOTE = 'Data hanya tersimpan di browser perangkat ini dan tidak dikirim ke mana pun. Gambar tanda tangan tidak ikut tersimpan. Hindari menyimpan data di perangkat umum.';
+function daftar(){ try { const l = JSON.parse(localStorage.getItem(SIMPAN_KEY) || '[]'); return Array.isArray(l) ? l : []; } catch(e) { return []; } }
+function tulisDaftar(l){ try { localStorage.setItem(SIMPAN_KEY, JSON.stringify(l)); return true; } catch(e) { return false; } }
+// Tombol yang perlu ditekan dua kali, untuk tindakan yang menimpa atau menghapus data.
+function duaKali(b, teks){
+  if (b.dataset.armed) { delete b.dataset.armed; return true; }
+  const lama = b.textContent; b.dataset.armed = 1; b.textContent = teks; b.style.color = 'var(--err)';
+  setTimeout(() => { if (b.isConnected) { delete b.dataset.armed; b.textContent = lama; b.style.color = ''; } }, 4000);
+  return false;
+}
+const isiInti = d => JSON.stringify(Object.keys(d).filter(k => !['ttd_tanggal','_nama'].includes(k) && d[k] !== '' && d[k] !== false && d[k] != null).sort().map(k => [k, d[k]]));
+const adaIsianBelumTersimpan = () => { const s = isiInti(data); return s !== '[]' && !daftar().some(x => isiInti(x.data) === s); };
+function pasangForm(box){
+  const usul = data._nama || [data.ps_nama, data.kj_tanggal && tglID(data.kj_tanggal)].filter(Boolean).join(' - ');
+  box.innerHTML = `<div class="saveform"><label class="f">Simpan data dengan nama</label>
+    <div class="row"><input type="text" maxlength="60" placeholder="mis. Budi - kecelakaan 27 Desember"><button type="button" class="btn pri">Simpan</button></div>
+    <div class="hint" role="status">${SIMPAN_NOTE}</div></div>`;
+  const inp = box.querySelector('input'), b = box.querySelector('button'), msg = box.querySelector('[role=status]');
+  inp.value = usul;
+  b.onclick = () => {
+    const nama = inp.value.trim();
+    if (!nama) { msg.textContent = 'Nama data wajib diisi.'; inp.focus(); return; }
+    const l = daftar(), i = l.findIndex(x => x.nama.toLowerCase() === nama.toLowerCase());
+    if (i >= 0 && data._nama !== l[i].nama && !duaKali(b, 'Nama sudah ada. Tekan lagi untuk menimpa')) return;
+    if (page() === 'awal' && !data._awal && AWAL.every(fieldOK)) terusanFormulir();
+    data._nama = nama; save();
+    const rec = { nama, waktu: Date.now(), tgl: today(), data: JSON.parse(JSON.stringify(data)) };
+    if (i >= 0) l.splice(i, 1);
+    l.unshift(rec);
+    const ok = tulisDaftar(l);
+    try { if (ok && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch(e) {}
+    msg.textContent = ok ? `Data "${nama}" tersimpan. Data dapat dibuka kembali melalui Data tersimpan.` : 'Data tidak dapat disimpan di browser ini. Periksa apakah mode penyamaran aktif.';
+    const n = document.getElementById('ls'); if (n) n.textContent = `Data tersimpan (${daftar().length})`;
+  };
+}
+function pasangDaftar(box, setelahBuka){
+  const l = daftar();
+  box.innerHTML = l.length ? `<ul class="saved">${l.map((x, i) => `<li><div><b>${esc(x.nama)}</b><small>Disimpan ${new Date(x.waktu).toLocaleString('id-ID', {dateStyle:'medium', timeStyle:'short'})}</small></div>
+    <div class="row"><button type="button" class="btn pri" data-buka="${i}">Buka</button><button type="button" class="btn sec" data-hapus="${i}">Hapus</button></div></li>`).join('')}</ul>`
+    : '<p class="hint" style="margin:10px 0 0">Belum ada data tersimpan.</p>';
+  box.querySelectorAll('[data-buka]').forEach(b => b.onclick = () => {
+    if (adaIsianBelumTersimpan() && !duaKali(b, 'Isian saat ini akan diganti. Tekan lagi')) return;
+    const x = l[+b.dataset.buka];
+    data = JSON.parse(JSON.stringify(x.data)); data._nama = x.nama;
+    if (!data.ttd_tanggal || data.ttd_tanggal === x.tgl) data.ttd_tanggal = today();
+    if (data.kr_auto && !data._awal && AWAL.every(fieldOK)) terusanFormulir();
+    sig = null; cur = 0; visited.clear(); STEPS.forEach((_, i) => visited.add(i)); save();
+    setelahBuka();
+  });
+  box.querySelectorAll('[data-hapus]').forEach(b => b.onclick = () => {
+    if (!duaKali(b, 'Tekan lagi untuk menghapus')) return;
+    const x = l[+b.dataset.hapus];
+    tulisDaftar(daftar().filter(y => y.nama !== x.nama));
+    if (page() === 'home') render(); else { pasangDaftar(box, setelahBuka); document.getElementById('ls').textContent = `Data tersimpan (${daftar().length})`; }
+  });
+}
+const simpanBar = () => `<div class="simpan"><div class="row"><button type="button" class="btn sec" id="sv">Simpan data</button><button type="button" class="btn sec" id="ls">Data tersimpan (${daftar().length})</button><button type="button" class="btn sec" id="nw">Data baru</button></div><div id="svbox"></div></div>`;
+function pasangBar(){
+  const box = document.getElementById('svbox'); if (!box) return;
+  let buka = '';
+  const ganti = (apa, isi) => { if (buka === apa) { box.innerHTML = ''; buka = ''; } else { buka = apa; isi(); } };
+  document.getElementById('sv').onclick = () => ganti('simpan', () => pasangForm(box));
+  document.getElementById('nw').onclick = e => { if (!adaIsianBelumTersimpan() || duaKali(e.currentTarget, 'Isian belum disimpan. Tekan lagi untuk mengosongkan')) kosongkan(); };
+  document.getElementById('ls').onclick = () => ganti('daftar', () => pasangDaftar(box, render));
+}
+
 function renderHome(){
   const card = document.getElementById('card');
-  card.innerHTML = `<div class="panel req"><h2>Persyaratan JKK</h2>
-      <div class="here"><h3>Bisa dibuat di web ini lewat Generate Formulir</h3>
-        <ul><li>Form KK1.</li><li>Form KK2.</li><li>Surat Pernyataan PLKK.</li></ul></div>
-      <h3>Disiapkan sendiri</h3>
-      <ul><li>KTP Tenaga Kerja.</li><li>Kartu BPJS Ketenagakerjaan.</li><li>Absen bulan berjalan saat kecelakaan disahkan dengan stempel dan tandatangan perusahaan.</li>
-        <li>Kronologis kejadian menggunakan kop perusahaan disertai 2 orang saksi dan disahkan dengan stempel dan tandatangan perusahaan. (Boleh menggunakan format laporan perusahaan).
-          <button type="button" class="tpl" id="tpl">⬇ Download template kronologis (Word)</button><span class="hint" id="tplmsg" role="status"></span></li>
-        <li>Surat polisi (khusus insiden Lalu Lintas)</li></ul>
-      <div class="send"><p>Semua file tersebut harap dikirim dalam bentuk soft file ke email <a href="mailto:${EMAIL_JKK}">${EMAIL_JKK}</a> <b class="due">maksimal 2x24 jam setelah kecelakaan.</b></p><p>Terima kasih</p></div></div>
-    <div class="panel"><h2>Mulai dari mana?</h2><div class="menu">
-      <button type="button" id="m-awal"><em>1. Mau lapor kecelakaan kerja</em><b>Laporan Awal →</b><span>Kirim pemberitahuan ke rumah sakit lewat WhatsApp. Setelah itu tetap lanjut ke Generate Formulir.</span></button>
-      <button type="button" id="m-form"><em>2. Mau buat formulir</em><b>Generate Formulir →</b><span>Isi sekali, langsung jadi PDF Form KK1, Form KK2, dan Surat Pernyataan PLKK.</span></button>
-    </div></div>`;
+  card.innerHTML = `<div class="panel alur"><h2 style="margin-bottom:4px;text-wrap:balance">Alur Pelaporan JKK BPJS Ketenagakerjaan Cabang Berau</h2>
+      <p class="hint" style="margin:0 0 18px">Alur ini berlaku di Kantor Cabang Berau saja.</p>
+      <ol>
+        <li><i>1</i><b>Isi Laporan Awal</b>Perusahaan mengisi Laporan Awal di web ini, lalu mengirimkannya ke BPJS Ketenagakerjaan lewat chat WhatsApp.
+          <div class="menu"><button type="button" id="m-awal"><b>Laporan Awal →</b><span>Isi data kecelakaan, teks laporannya dibuat otomatis.</span></button></div></li>
+        <li><i>2</i><b>Laporan diteruskan ke rumah sakit</b>BPJS Ketenagakerjaan memberikan laporan ke rumah sakit.</li>
+        <li><i>3</i><b>Lengkapi dokumen (Persyaratan JKK)</b>Perusahaan melengkapi semua dokumen berikut, <strong>maksimal 2x24 jam setelah kecelakaan</strong>.
+          <div class="req">
+            <div class="here"><h3>Bisa dibuat di web ini</h3>
+              <ul><li>Form KK1.</li><li>Form KK2.</li><li>Surat Pernyataan PLKK.</li></ul>
+              <div class="menu"><button type="button" id="m-form"><b>Generate Formulir →</b><span>Isi sekali, langsung menjadi tiga PDF di atas.</span></button></div></div>
+            <div><h3>Disiapkan oleh Perusahaan</h3>
+              <ul><li>KTP Tenaga Kerja.</li><li>Kartu BPJS Ketenagakerjaan.</li><li>Absen bulan berjalan saat kecelakaan disahkan dengan stempel dan tanda tangan perusahaan.</li>
+                <li>Kronologis kejadian menggunakan kop perusahaan disertai 2 orang saksi dan disahkan dengan stempel dan tanda tangan perusahaan (boleh menggunakan format laporan perusahaan).
+                  <button type="button" class="tpl" id="tpl">⬇ Download template kronologis (Word)</button><span class="hint" id="tplmsg" role="status"></span></li>
+                <li>Surat polisi (khusus insiden lalu lintas).</li></ul></div>
+          </div></li>
+        <li><i>4</i><b>Penjaminan terbit</b>Penjaminan dari BPJS Ketenagakerjaan terbit setelah dokumen lengkap.</li>
+      </ol>
+      <div class="awas"><h3>⚠ Penting</h3>
+        <p>Semua file persyaratan <b>WAJIB</b> dikirim dalam bentuk soft file ke email<br><a href="mailto:${EMAIL_JKK}">${EMAIL_JKK}</a> <b class="due">maksimal 2x24 jam setelah kecelakaan.</b></p>
+        <p>Jika dokumen tidak dilengkapi dalam batas waktu tersebut, tagihan rumah sakit<br><b>menjadi tanggung jawab Pemberi Kerja/Tenaga Kerja</b>, serta<br><b>tagihan akan dikirimkan ke Pemberi Kerja/Tenaga Kerja untuk dibayarkan langsung ke Rumah Sakit</b>.</p>
+        <p class="tks">Terima kasih.</p></div></div>`;
+  if (daftar().length) {
+    card.insertAdjacentHTML('beforeend', '<div class="panel simpanan"><h2 style="margin-bottom:4px">Data Tersimpan</h2><p class="hint" style="margin:0">Tekan <b>Buka</b> untuk melanjutkan pengisian di Generate Formulir.</p><div id="homelist"></div></div>');
+    pasangDaftar(document.getElementById('homelist'), () => open_('form'));
+  }
   document.getElementById('tpl').onclick = () => {
     saveFile('Template Kronologis Kejadian.docx', getForm(TPL_KRONO), 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
-    document.getElementById('tplmsg').textContent = 'Template diunduh. Cek folder Download.';
+    document.getElementById('tplmsg').textContent = 'Template diunduh. Periksa folder Download.';
   };
   document.getElementById('m-awal').onclick = () => open_('awal');
   document.getElementById('m-form').onclick = () => open_('form');
 }
 function renderAwal(){
   const card = document.getElementById('card');
-  card.innerHTML = `${BACK}<h2>Laporan Awal</h2><p class="sub">Laporan awal kejadian kecelakaan kerja untuk rumah sakit.</p>
-    <div class="note" style="margin:0 0 16px">⚠ ${AWAL_NOTE}</div>
+  card.innerHTML = `${BACK}${simpanBar()}<h2>Laporan Awal</h2><p class="sub">Laporan awal kejadian kecelakaan kerja untuk rumah sakit.</p>
+    <div class="note" style="margin:0 0 16px">⚠ ${AWAL_NOTE}
+      <p style="margin:8px 0 0">💾 <b>Tidak perlu mengisi dua kali.</b> Setelah selesai mengisi, tekan <b>Simpan data</b> di bagian atas halaman ini dan beri nama. Saat membuat formulir, buka kembali melalui <b>Data tersimpan</b> di perangkat dan browser yang sama, dan isian Laporan Awal akan terisi otomatis.</p></div>
     <div class="grid">${AWAL.map(fieldHTML).join('')}</div>
+    <div class="info" style="margin-top:18px">Hasil pengisian ini otomatis dibuat menjadi teks laporan awal. <b>Silakan langsung dikirim tanpa mengubah apa pun.</b></div>
     <div class="actions"><div>${RESET}</div><div><button type="button" class="btn pri" id="mkawal">Buat teks laporan</button></div></div>
     <div id="awalout" style="margin-top:16px"></div>`;
   bind();
   document.getElementById('mkawal').onclick = () => { if (validateFields(AWAL, true)) showAwal(); };
 }
-function showAwal(){
+// Isian formulir yang asalnya dari Laporan Awal: dikunci supaya formulir selalu sama dengan teks laporan.
+const KUNCI = ['ps_nama','ps_nik','ps_jenis','kj_tanggal','kj_jam','kj_alamat','kronologis','akibat_bagian','faskes_nama'];
+const kunciAwal = () => Object.fromEntries(AWAL.filter(f => f.req).map(f => [f.k, data[f.k]]));
+const awalBerubah = () => !!data._awal && JSON.stringify(data._awal) !== JSON.stringify(kunciAwal());
+function pasangKunci(){
+  if (!data._awal) return;
+  const card = document.getElementById('card');
+  const ada = STEPS[cur].fields.some(f => KUNCI.includes(f.k) && visible(f));
+  KUNCI.forEach(k => card.querySelectorAll(`.grid [name="${k}"]`).forEach(el => {
+    el.disabled = true;
+    const fld = el.closest('.fld');
+    if (!fld.classList.contains('locked')) { fld.classList.add('locked'); fld.insertAdjacentHTML('beforeend', '<div class="lockhint">Terkunci, sesuai Laporan Awal.</div>'); }
+  }));
+  const ubah = awalBerubah();
+  if (!ubah && !ada) return;
+  card.querySelector('.sub').insertAdjacentHTML('afterend', `<div class="${ubah ? 'note' : 'info'}" style="margin:0 0 16px">${ubah
+    ? '⚠ <b>Laporan Awal telah diubah, tetapi teks laporannya belum dibuat ulang.</b> Formulir baru dapat dibuat setelah teks laporan dibuat dan dikirim ulang.'
+    : 'Data dari Laporan Awal terkunci agar formulir sesuai dengan teks laporan. Jika ada kesalahan, perbaiki di Laporan Awal, lalu kirim ulang teksnya.'}
+    <div><button type="button" class="back" id="keawal" style="margin:8px 0 0">Buka Laporan Awal →</button></div></div>`);
+  document.getElementById('keawal').onclick = () => open_('awal');
+}
+function terusanFormulir(){
   // Terusan ke formulir: hanya melengkapi yang belum dipilih.
-  data.akibat_cedera = true;
+  if (data.akibat_cedera == null) data.akibat_cedera = true;
   if (!data.faskes) data.faskes = 'plkk';
+  data.kronologis = data.kr_auto = narasi();
+  data._awal = kunciAwal();
   save();
+}
+function showAwal(){
+  terusanFormulir();
   const text = awalText(), out = document.getElementById('awalout');
-  out.innerHTML = `<h3 style="margin:0 0 8px;font-size:16px">Teks laporan</h3><div class="msg" id="awaltext"></div>
+  out.innerHTML = `<h3 style="margin:0 0 8px;font-size:16px">Teks laporan</h3><p style="margin:0 0 10px;font-size:14px">Mohon periksa kesesuaian isi laporan sebelum dikirim. Jika ada yang perlu diperbaiki, tekan <b>Perbaiki isian</b>, lalu <b>Buat teks laporan</b> lagi.</p><div class="msg" id="awaltext"></div>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
       <button type="button" class="btn pri" id="wa">Kirim ke WhatsApp</button>
+      <button type="button" class="btn sec" id="fix">Perbaiki isian</button>
       <button type="button" class="btn sec" id="copy">Salin teks</button></div>
-    <div class="hint" id="awalmsg" role="status">WhatsApp akan terbuka dengan teks di atas yang sudah terisi. Tekan kirim di sana.</div>
-    <div class="note" style="margin-top:14px">⚠ ${AWAL_NOTE} Batasnya 2 × 24 jam sejak laporan awal dikirim.
+    <div class="hint" id="awalmsg" role="status">WhatsApp akan terbuka dengan teks di atas yang sudah terisi. Silakan langsung tekan kirim tanpa mengubah isinya.</div>
+    <div class="simpan" style="margin:14px 0 0">Simpan data ini agar dapat dibuka kembali saat mengisi Generate Formulir.<div id="awalsave"></div></div>
+    <div class="note" style="margin-top:14px">⚠ ${AWAL_NOTE}
+      <div style="margin-top:10px">${awalDeadlineHTML()}</div>
       <div style="margin-top:10px"><button type="button" class="btn pri" id="toform">Lanjut ke Generate Formulir →</button></div></div>`;
   document.getElementById('awaltext').textContent = text;
   // Tombol, bukan tautan, supaya nomornya tidak tampil di halaman (juga saat kursor diarahkan ke tombol).
@@ -874,8 +1071,10 @@ function showAwal(){
       const t = document.createElement('textarea'); t.value = text; t.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(t); t.select();
       try { ok = document.execCommand('copy'); } catch(e2) {} t.remove();
     }
-    document.getElementById('awalmsg').textContent = ok ? 'Teks tersalin. Tinggal tempel di WhatsApp.' : 'Tidak bisa menyalin otomatis. Blok teks di atas lalu salin manual.';
+    document.getElementById('awalmsg').textContent = ok ? 'Teks tersalin. Silakan tempel di WhatsApp.' : 'Tidak bisa menyalin otomatis. Blok teks di atas lalu salin manual.';
   };
+  pasangForm(document.getElementById('awalsave'));
+  document.getElementById('fix').onclick = () => document.getElementById('krhead').scrollIntoView({behavior:'smooth', block:'start'});
   document.getElementById('toform').onclick = () => { cur = 0; open_('form'); };
   out.scrollIntoView({behavior:'smooth', block:'start'});
 }
@@ -892,13 +1091,14 @@ function render(focusKey){
   let body;
   if (s.id === 'rev') body = reviewHTML();
   else body = `<div class="grid">${s.fields.filter(visible).map(fieldHTML).join('')}</div>`;
-  card.innerHTML = `${BACK}<h2>${cur+1}. ${s.title}</h2><p class="sub">${s.sub}</p>${body}
+  card.innerHTML = `${BACK}${simpanBar()}<h2>${cur+1}. ${s.title}</h2><p class="sub">${s.sub}</p>${body}
     <div class="actions">
       <div>${cur>0?'<button class="btn sec" id="prev">← Sebelumnya</button>':''}
            ${cur===0?RESET:''}</div>
       <div>${cur<STEPS.length-1?'<button class="btn pri" id="next">Lanjut →</button>':''}</div>
     </div>`;
   bind();
+  pasangKunci();
   renderNav();
   if (focusKey){ const el = card.querySelector(`[name="${focusKey}"]`); if (el && el.type!=='radio' && el.type!=='checkbox'){ el.focus(); const n=el.value.length; try{el.setSelectionRange(n,n);}catch(e){} } }
 }
@@ -915,6 +1115,8 @@ function bind(){
       else data[k] = el.value;
       save();
       const ao = document.getElementById('awalout'); if (ao) ao.innerHTML = ''; // isian berubah: teks lama tidak berlaku
+      const lv = card.querySelector(`[data-live="${k}"]`); if (lv) lv.innerHTML = AWAL.find(f => f.k === k).live();
+      const kp = document.getElementById('krprev'); if (kp) kp.innerHTML = krPrevHTML();
       const c = card.querySelector(`[data-c="${k}"]`); if (c) c.textContent = `${el.value.length}/${el.maxLength}`;
       const fld = el.closest('.fld'); if (fld) fld.classList.remove('invalid');
       // Pilihan (radio/centang) bisa memunculkan pertanyaan lain -> gambar ulang.
@@ -935,16 +1137,19 @@ function bind(){
     render();
   };
   const sd = document.getElementById('sigdel'); if (sd) sd.onclick = () => { sig = null; render(); };
+  pasangBar();
   const bk = document.getElementById('back'); if (bk) bk.onclick = () => open_('home');
   const p = document.getElementById('prev'); if (p) p.onclick = () => go(cur-1);
   const n = document.getElementById('next'); if (n) n.onclick = () => { if (validate(cur, true)) go(cur+1); };
   const r = document.getElementById('reset'); if (r) r.onclick = () => {
-    if (!confirmReset()) return;
-    data = {ttd_tanggal: today()}; sig = null; cur = 0; try { localStorage.removeItem(KEY); } catch(e) {}
-    visited.clear(); visited.add(0); render();
+    if (confirmReset()) kosongkan();
   };
   card.querySelectorAll('[data-go]').forEach(a=>a.onclick=()=>go(+a.dataset.go));
   const g = document.getElementById('gen'); if (g) g.onclick = generate;
+}
+function kosongkan(){
+  data = {ttd_tanggal: today()}; sig = null; cur = 0; try { localStorage.removeItem(KEY); } catch(e) {}
+  visited.clear(); visited.add(0); render(); window.scrollTo(0, 0);
 }
 function confirmReset(){
   const b = document.getElementById('reset');
@@ -997,6 +1202,7 @@ function display(f){
 function reviewHTML(){
   const incomplete = STEPS.slice(0,-1).map((s,i)=>stepValid(i)?null:i).filter(x=>x!==null);
   let h = '';
+  const tahan = incomplete.length || awalBerubah();
   if (incomplete.length) h += `<div class="note" style="margin-bottom:14px">Masih ada bagian yang belum lengkap: ${incomplete.map(i=>`<a style="cursor:pointer;text-decoration:underline" data-go="${i}">${STEPS[i].title}</a>`).join(', ')}.</div>`;
   STEPS.slice(0,-1).forEach((s,i)=>{
     const rows = s.fields.filter(f=>visible(f) && !['note','info','needOne','deadline','sig'].includes(f.type))
@@ -1004,7 +1210,7 @@ function reviewHTML(){
     h += `<div class="review"><h3>${i+1}. ${s.title}<a data-go="${i}">Ubah</a></h3><dl>${rows}</dl></div>`;
   });
   h += `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
-    <button class="btn pri" id="gen" ${incomplete.length?'disabled':''}>Buat &amp; Unduh PDF</button></div>
+    <button class="btn pri" id="gen" ${tahan?'disabled':''}>Buat &amp; Unduh PDF</button></div>
     <div class="preview" id="pv"></div>`;
   return h;
 }
@@ -1049,21 +1255,21 @@ function alertBox(msg){ const pv=document.getElementById('pv'); if(pv) pv.insert
 // Satu entri = satu formulir. Tambah formulir baru cukup di sini (plus isian baru di STEPS).
 const FORMS = [
   { key:'kk1', label:'3 KK 1 (Tahap I)', file:'Formulir 3KK1', make: () => {
-    const d = {...data};
-    if (d.segmen!=='JAKON') d.syarat_jakon = false;
+    // Bagian 8 (persyaratan) tidak ditanyakan lagi: kotaknya kosong, dicentang tangan setelah dicetak.
+    const d = {...data, ps_jabatan: '', syarat_kartu: false, syarat_ktp: false, syarat_jakon: false, syarat_lain: false};
     return fillForm3KK1(PDFLib, getForm(FORM1), d, sig);
   }},
   // Hanya segmen, bagian 1-3 dan penandatangan; sisanya diisi tangan.
   { key:'kk2', label:'3a KK 2 (Tahap II)', file:'Formulir 3aKK2', make: () => {
     const isPMI = data.segmen === 'PMI';
-    const pick = ['segmen','pk_nama','pk_npp','pk_alamat','pk_kode','pk_telp','pk_hp','pk_kontak','ps_sapaan','ps_nama','ps_no','ps_nik','ps_jenis','ps_jabatan','kj_tanggal','ttd_kota','ttd_tanggal','ttd_nama','ttd_jabatan'];
+    const pick = ['segmen','pk_nama','pk_npp','pk_alamat','pk_kode','pk_telp','pk_hp','pk_kontak','ps_sapaan','ps_nama','ps_no','ps_nik','ps_jenis','kj_tanggal','ttd_kota','ttd_tanggal','ttd_nama','ttd_jabatan'];
     const d = Object.fromEntries(pick.map(k => [k, data[k]]));
     d.pmi_waktu = isPMI ? data.pmi_waktu : '';
     d.pmi_negara = isPMI && data.pmi_waktu==='selama' ? data.pmi_negara : '';
     return fillForm3aKK2(PDFLib, getForm(FORM2), d, sig);
   }},
   { key:'plkk', label:'Surat Pernyataan PLKK', file:'Surat Pernyataan PLKK', make: () =>
-    fillSuratPLKK(PDFLib, getForm(FORM3), {...data, tgl_buat: today()}, sig) },
+    fillSuratPLKK(PDFLib, getForm(FORM3), {...data, ps_jabatan: data.ps_jenis, tgl_buat: today()}, sig) },
 ];
 async function generate(){
   const btn = document.getElementById('gen');
@@ -1087,7 +1293,7 @@ async function generate(){
     ];
     const blobs = [...pdfs, pdfAll];
     document.getElementById('pv').innerHTML = `
-      <div class="info" style="margin-bottom:10px">Ketiga dokumen berhasil dibuat. 3 KK 1 dicetak 4 rangkap lalu ditandatangani dan distempel. Pada 3a KK 2, bagian 4–10 dilengkapi manual setelah kondisi akhir peserta diketahui, lalu ditandatangani dan distempel. Surat Pernyataan PLKK tinggal dicetak dan ditandatangani.<br><b>Setelah itu:</b> kirim semua berkas persyaratan JKK ke <a href="mailto:${EMAIL_JKK}">${EMAIL_JKK}</a>, maksimal 2x24 jam setelah kecelakaan.</div>
+      <div class="info" style="margin-bottom:10px">Ketiga dokumen berhasil dibuat. 3 KK 1 dicetak 4 rangkap, centang dokumen yang dilampirkan pada bagian 8, lalu ditandatangani dan distempel. Pada 3a KK 2, bagian 4–10 dilengkapi manual setelah kondisi akhir peserta diketahui, lalu ditandatangani dan distempel. Surat Pernyataan PLKK dapat langsung dicetak dan ditandatangani.<br><b>Setelah itu:</b> kirim semua berkas persyaratan JKK ke <a href="mailto:${EMAIL_JKK}">${EMAIL_JKK}</a>, maksimal 2x24 jam setelah kecelakaan.</div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px">
         ${files.map((f,i)=>`<button type="button" class="btn ${i<FORMS.length?'pri':'sec'}" data-save="${i}" data-dl="${f.key}">⬇ ${f.label}</button>`).join('')}
       </div>
@@ -1097,7 +1303,7 @@ async function generate(){
       </div>
       <div class="status" id="pvstatus"></div>
       <div id="pages"></div>`;
-    const download = i => { saveFile(files[i].name, blobs[i]); document.getElementById('dlmsg').textContent = files[i].label + ' diunduh. Cek folder Download.'; };
+    const download = i => { saveFile(files[i].name, blobs[i]); document.getElementById('dlmsg').textContent = files[i].label + ' diunduh. Periksa folder Download.'; };
     document.querySelectorAll('[data-save]').forEach(b => b.onclick = () => download(+b.dataset.save));
     document.querySelectorAll('input[name=_pv]').forEach(r => r.onchange = () => renderPreview(blobs[+r.value]));
     renderPreview(blobs[0]);
@@ -1110,6 +1316,7 @@ async function generate(){
   } finally { btn.disabled = false; }
 }
 
+if (data.kr_auto && !data._awal && AWAL.every(fieldOK)) terusanFormulir(); // draf lama
 render();
 </script>
 </body>
