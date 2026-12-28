@@ -51,6 +51,11 @@ input:focus,select:focus,textarea:focus{outline:2px solid #9cc3ef;border-color:v
 .choice input:checked+span{border-color:var(--brand);background:var(--soft);font-weight:600;box-shadow:inset 0 0 0 1px var(--brand)}
 .choice input:focus-visible+span{outline:2px solid #9cc3ef}
 .choices.col{flex-direction:column}
+.choices.tick .choice{flex:1 1 200px}
+.choices.tick .choice span{height:100%;padding-left:44px;font-size:15px;font-weight:600}
+.choices.tick .choice span::before{content:"";position:absolute;left:14px;top:12px;width:18px;height:18px;border:2px solid #9aa6b8;border-radius:5px;background:#fff}
+.choices.tick .choice input:checked+span::before{background:var(--brand);border-color:var(--brand)}
+.choices.tick .choice input:checked+span::after{content:"";position:absolute;left:21.5px;top:15px;width:4px;height:9px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
 .choice small{display:block;font-size:13px;font-weight:400;color:var(--muted);margin-top:2px}
 .inline{display:flex;gap:8px;align-items:center}
 .inline .pre{font-weight:600;color:var(--muted)}
@@ -102,12 +107,17 @@ body.home #card{display:contents}
 .alur ol>li>b{display:block;color:var(--ink);font-size:17px;line-height:1.3;margin-bottom:4px}
 .alur .menu{margin-top:12px;max-width:440px}
 .alur .req{margin-top:12px;color:var(--ink);display:grid;grid-template-columns:1fr 1.25fr;gap:16px 24px;align-items:start}
+.jenis{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:460px;margin-top:14px;padding:5px;background:#eef1f6;border-radius:12px}
+.jenis button{border:1.5px solid transparent;border-radius:9px;background:none;padding:9px 10px;font:inherit;font-size:16px;font-weight:700;line-height:1.25;color:var(--muted);cursor:pointer}
+.jenis small{display:block;font-size:12px;font-weight:500}
+.jenis button[aria-pressed=true]{background:#fff;border-color:var(--brand);color:var(--brand)}
+.jenis button:focus-visible{outline:2px solid var(--brand2);outline-offset:1px}
 .alur .req .menu,.alur .req h3:first-child{margin-top:0}
 .alur .req .here .menu{margin-top:10px}
 .alur li strong{color:var(--err)}
 .alur .awas{margin-top:20px;background:#fef3f2;border:1px solid #f5c2bd;border-top:5px solid var(--err);border-radius:10px;padding:18px 20px 20px;font-size:15px;color:#7a1c14;text-align:center}
 @media (max-width:820px){.alur .req{grid-template-columns:1fr}}
-@media (max-width:480px){.alur .awas{padding:16px 10px 18px}.alur .req,.alur .menu{margin-left:-50px;position:relative;z-index:1}.alur .req .menu{margin-left:0}.alur .req,.alur ol>li>.menu{background:var(--card);padding:4px 0}}
+@media (max-width:480px){.alur .awas{padding:16px 10px 18px}.alur .req,.alur .jenis,.alur .menu{margin-left:-50px;position:relative;z-index:1}.alur .req .menu{margin-left:0}.alur .req,.alur ol>li>.menu{background:var(--card);padding:4px 0}}
 .req h3{margin:16px 0 6px;font-size:13px;font-weight:600;color:var(--muted)}
 .req .here+h3{margin-top:18px}
 .req ul{list-style:none;margin:0;padding:0}
@@ -122,6 +132,16 @@ body.home #card{display:contents}
 .tpl:hover{background:#eef5ff}
 .req li .hint{display:block}
 .awas h3{margin:0 0 8px;font-size:20px;color:var(--err)}
+.btn{text-decoration:none}
+.surel{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 8px}
+.awas .surel{justify-content:center}
+.lampir{display:block;font-size:13px}
+.awas .ajak{margin:16px auto 8px;font-size:17px;font-weight:700}
+.awas .lampir{margin:0 0 16px}
+.awas .surel a{display:inline-block;font-size:15px;margin:0}
+.awas .surel .pri{color:#fff}
+.awas .surel .sec{color:var(--ink)}
+@media (pointer:coarse){.surel [data-gmail]{display:none!important}}
 .awas h3{animation:kedip 1.4s ease-in-out infinite}
 @keyframes kedip{0%,55%,100%{opacity:1}75%,85%{opacity:.1}}
 @media (prefers-reduced-motion:reduce){.awas h3{animation:none}}
@@ -272,7 +292,7 @@ async function fillForm3KK1(PDFLib, pdfBytes, d, sig) {
   const H = 792;
   const font = await doc.embedFont(StandardFonts.Helvetica);
   const bold = await doc.embedFont(StandardFonts.HelveticaBold);
-  const INK = rgb(0.05, 0.1, 0.45);
+  const INK = rgb(0, 0, 0);
   const WHITE = rgb(1, 1, 1);
 
   // Helvetica (WinAnsi) tidak bisa semua karakter: bersihkan.
@@ -494,7 +514,7 @@ async function fillForm3aKK2(PDFLib, pdfBytes, d, sig) {
   const page = doc.getPages()[0];
   const H = 792;
   const font = await doc.embedFont(StandardFonts.Helvetica);
-  const INK = rgb(0.05, 0.1, 0.45);
+  const INK = rgb(0, 0, 0);
   const WHITE = rgb(1, 1, 1);
 
   const clean = (s) => String(s == null ? '' : s)
@@ -677,14 +697,19 @@ const FORM1 = 'JVBERi0xLjMKJcTl8uXrp/Og0MTGCjMgMCBvYmoKPDwgL0ZpbHRlciAvRmxhdGVEZ
 const getForm = b64 => Uint8Array.from(atob(b64), c => c.charCodeAt(0));
 
 // ---------------- Definisi pertanyaan ----------------
+// Segmen dipilih di Laporan Awal. Di formulir hanya ditanyakan jika formulir dibuka tanpa Laporan Awal.
+const SEGMEN = {k:'segmen', type:'radio', label:'Segmen kepesertaan', req:true, full:true, tick:true, opts:[
+  ['PU','Penerima Upah (PU)','Pekerja yang digaji oleh perusahaan.'],
+  ['BPU','Bukan Penerima Upah (BPU)','Pekerja yang membayar iuran BPJS Ketenagakerjaan secara mandiri.'],
+  ['JAKON','Jasa Konstruksi (JAKON)','Pekerja konstruksi.']]};
+const namaSegmen = v => (SEGMEN.opts.find(o => o[0] === v) || ['',''])[1];
+const segmenDariAwal = d => !!(d._awal && d._awal.segmen);
 const STEPS = [
-  { id:'segmen', title:'Segmen Kepesertaan', sub:'Pilih segmen kepesertaan pekerja yang mengalami kecelakaan.', fields:[
-    {k:'segmen', type:'radio', label:'Segmen kepesertaan', req:true, opts:[
-      ['PU','Penerima Upah (PU)','Pekerja yang digaji oleh perusahaan.'],['BPU','Bukan Penerima Upah (BPU)','Pekerja yang membayar iuran BPJS Ketenagakerjaan secara mandiri.'],['JAKON','Jasa Konstruksi (JAKON)','Pekerja konstruksi.'],['PMI','Pekerja Migran Indonesia (PMI)','Pekerja migran Indonesia.']], col:true},
-  ]},
   { id:'pk', title:'Data Pemberi Kerja', sub:'Bagian 1 — Pemberi Kerja / Wadah / Mitra / Pelaksana Penempatan.', fields:[
+    {...SEGMEN, show:d=>!segmenDariAwal(d)},
+    {k:'segmen', type:'seg', label:SEGMEN.label, show:segmenDariAwal},
     {k:'pk_nama', label:'Nama Perusahaan / Wadah / Mitra / Pelaksana Penempatan', req:true, full:true},
-    {k:'pk_npp', label:'Nomor Pendaftaran Perusahaan (Khusus PU) / Nomor Pendaftaran Wadah (Khusus BPU) / Nomor Proyek (Khusus Jakon)', req:true, hint:'Untuk PMI, isi dengan tanda strip ( - ).'},
+    {k:'pk_npp', label:'Nomor Pendaftaran Perusahaan (Khusus PU) / Nomor Pendaftaran Wadah (Khusus BPU) / Nomor Proyek (Khusus Jakon)', req:true},
     {k:'pk_kontak', label:'Nama HRD/Penanggung Jawab', req:true},
     {k:'pk_alamat', label:'Alamat', req:true, full:true, max:70},
     {k:'pk_kode', label:'Kode area telepon', type:'tel', ph:'mis. 0411', max:6},
@@ -696,7 +721,7 @@ const STEPS = [
     {k:'ps_sapaan', type:'radio', label:'Sapaan', req:true, opts:[['Tn','Tn (Tuan)'],['Ny','Ny (Nyonya)'],['Nn','Nn (Nona)']]},
     {k:'ps_nama', label:'Nama lengkap peserta', req:true, full:true},
     {k:'ps_no', label:'No. peserta BPJS Ketenagakerjaan', req:true},
-    {k:'ps_nik', label:'NIK / No. Paspor (WNA/PMI)', req:true, hint:'NIK 16 digit; untuk WNA/PMI boleh nomor paspor.'},
+    {k:'ps_nik', label:'NIK / No. Paspor (WNA)', req:true, hint:'NIK 16 digit; untuk WNA boleh nomor paspor.'},
     {k:'ps_lahir', label:'Tanggal lahir', type:'date', req:true},
     {k:'ps_telp', label:'No. telepon peserta', type:'tel'},
     {k:'ps_alamat', label:'Alamat domisili', req:true, full:true, type:'textarea-s', max:110, hint:'Maks. ±110 karakter agar muat di 2 baris formulir.'},
@@ -714,9 +739,6 @@ const STEPS = [
     {k:'kj_tanggal', label:'Tanggal kecelakaan', type:'date', req:true},
     {k:'kj_jam', label:'Jam kecelakaan', type:'time', req:true},
     {k:'_n_48', type:'deadline', full:true},
-    {k:'pmi_waktu', type:'radio', label:'Waktu kejadian (khusus PMI)', req:true, show:d=>d.segmen==='PMI',
-      opts:[['sebelum','Sebelum penempatan'],['sesudah','Sesudah penempatan'],['selama','Selama penempatan']]},
-    {k:'pmi_negara', label:'Negara penempatan', req:true, show:d=>d.segmen==='PMI'&&d.pmi_waktu==='selama', max:14},
   ]},
   { id:'kr', title:'Uraian / Kronologis', sub:'Bagian 5 — Ceritakan urutan kejadian: siapa, sedang melakukan apa, apa yang terjadi, dan tindakan setelahnya.', fields:[
     {k:'kronologis', label:'Uraian / kronologis kejadian', type:'textarea', req:true, full:true,
@@ -760,7 +782,9 @@ function idInfo(){
   if (d.label === 'NIK') return '✓ Terbaca sebagai <b>NIK</b> (16 angka).';
   return 'Terbaca sebagai <b>No. Paspor</b>.' + (d.angka ? ` <span style="color:var(--err)">NIK wajib 16 angka.</span>` : '');
 }
+const JENIS_TEKS = { PU:'PU', BPU:'BPU', JAKON:'Jasa Konstruksi' }; // tulisan di judul teks laporan
 const AWAL = [
+  SEGMEN,
   {k:'ps_nama', label:'Nama', req:true, full:true, hint:'Nama Tenaga Kerja yang mengalami kecelakaan. <b>Wajib sesuai dengan KTP.</b>'},
   {k:'ps_nik', label:'NIK/No. Paspor', req:true, hint:'NIK/No. Paspor Tenaga Kerja yang mengalami kecelakaan.', live: () => idInfo()},
   {k:'ps_jenis', label:'Pekerjaan/Jabatan', req:true, hint:'Pekerjaan/jabatan Tenaga Kerja yang mengalami kecelakaan.'},
@@ -798,7 +822,7 @@ function narasi(){
   return `Pada hari ${hari}, ${tglID(data.kj_tanggal)} pukul ${data.kj_jam.replace(':','.')}, ${polos('ps_nama')} (${polos('ps_jenis')}) sedang ${SITUASI[data.kr_situasi]} ${polos('kj_alamat').replace(/^di\s+/i,'')}. Saat itu yang bersangkutan sedang ${kegiatan}, lalu ${kejadian}, sehingga mengalami cedera pada ${bagian}.`;
 }
 const krPrevHTML = () => { const n = narasi(); return n ? `<b>Hasil kronologis (mohon periksa kesesuaiannya)</b><br>${esc(n)}` : 'Kronologis akan tersusun otomatis di sini setelah isian di atas lengkap.'; };
-const awalText = () => { const t = k => String(data[k]||'').trim(); return `Laporan awal kejadian kecelakaan kerja
+const awalText = () => { const t = k => String(data[k]||'').trim(); return `*[${JENIS_TEKS[data.segmen]}] Laporan awal kejadian kecelakaan kerja*
 
 Nama : ${t('ps_nama')}
 ${idTK().label} : ${idTK().nilai}
@@ -818,6 +842,9 @@ const KEY = 'form3kk1-3akk2-draft-v1';
 let data = {};
 try { data = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e) { data = {}; }
 const today = () => new Date(Date.now() - new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+// PMI sudah tidak ada di pilihan segmen; data lama yang memakainya harus memilih ulang.
+const rapikanSegmen = () => { if (data.segmen && !namaSegmen(data.segmen)) delete data.segmen; };
+rapikanSegmen();
 if (!data.ttd_tanggal) data.ttd_tanggal = today();
 let sig = null; // {bytes, type, url}
 let cur = 0;
@@ -869,7 +896,8 @@ function fieldHTML(f){
   const hint = f.hint ? `<div class="hint">${f.hint}</div>` : '';
   switch(f.type){
     case 'radio': return `<div class="fld ${f.full||f.col?'full':''}" data-k="${f.k}"><label class="f">${f.label}${req}</label>
-      <div class="choices ${f.col?'col':''}">${f.opts.map(([val,lab,ket])=>`<label class="choice"><input type="radio" name="${f.k}" value="${val}" ${v===val?'checked':''}><span>${lab}${ket?`<small>${ket}</small>`:''}</span></label>`).join('')}</div>${hint}<div class="errmsg">Pilih salah satu.</div></div>`;
+      <div class="choices ${f.col?'col':''} ${f.tick?'tick':''}">${f.opts.map(([val,lab,ket])=>`<label class="choice"><input type="radio" name="${f.k}" value="${val}" ${v===val?'checked':''}><span>${lab}${ket?`<small>${ket}</small>`:''}</span></label>`).join('')}</div>${hint}<div class="errmsg">Pilih salah satu.</div></div>`;
+    case 'seg': return `<div class="fld full locked" data-k="segmen"><label class="f">${f.label}</label><input type="text" value="${namaSegmen(v)}" disabled><div class="lockhint">Terkunci, sesuai Laporan Awal.</div></div>`;
     case 'check': return `<div class="fld full" data-k="${f.k}"><div class="choices"><label class="choice"><input type="checkbox" name="${f.k}" ${v?'checked':''}><span>${v?'☑':'☐'} ${f.label}${req}</span></label></div><div class="errmsg">Wajib dicentang.</div></div>`;
     case 'note': return `<div class="full note">${f.text}</div>`;
     case 'info': return `<div class="full info">${f.text}</div>`;
@@ -900,6 +928,14 @@ const BACK = '<button type="button" class="back" id="back">← Kembali ke piliha
 const RESET = '<button class="btn ghost" id="reset">Hapus semua isian</button>';
 
 const EMAIL_JKK = 'jkkbpjamsostekberau@gmail.com';
+// Email baru dengan penerima, judul, dan kerangka isi. Data pekerja sengaja dikosongkan supaya data orang lain tidak ikut terbawa.
+function tombolEmail(){
+  const judul = encodeURIComponent('Berkas Persyaratan JKK');
+  const isi = encodeURIComponent(['Yth. BPJS Ketenagakerjaan Cabang Berau', '', 'Bersama email ini kami kirimkan berkas persyaratan JKK untuk:', 'Nama Tenaga Kerja : ', 'Nama Perusahaan : ', 'Tgl Kecelakaan : ', '', 'Terima kasih.'].join('\r\n'));
+  return `<p class="ajak">Berkas sudah lengkap? Segera kirim ke email.</p>
+    <div class="surel"><a class="btn pri" data-email href="mailto:${EMAIL_JKK}?subject=${judul}&amp;body=${isi}">✉ Buat email</a><a class="btn sec" data-gmail href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=${encodeURIComponent(EMAIL_JKK)}&amp;su=${judul}&amp;body=${isi}" target="_blank" rel="noopener">Buka di Gmail (web)</a></div>
+    <small class="lampir"><b>Berkas belum terlampir otomatis.</b> Lampirkan semua file persyaratan sebelum menekan kirim.</small>`;
+}
 // ---------------- Simpan data dengan nama (di browser perangkat ini saja) ----------------
 const SIMPAN_KEY = 'kk1-data-tersimpan-v1';
 const SIMPAN_NOTE = 'Data hanya tersimpan di browser perangkat ini dan tidak dikirim ke mana pun. Gambar tanda tangan tidak ikut tersimpan. Hindari menyimpan data di perangkat umum.';
@@ -945,7 +981,7 @@ function pasangDaftar(box, setelahBuka){
   box.querySelectorAll('[data-buka]').forEach(b => b.onclick = () => {
     if (adaIsianBelumTersimpan() && !duaKali(b, 'Isian saat ini akan diganti. Tekan lagi')) return;
     const x = l[+b.dataset.buka];
-    data = JSON.parse(JSON.stringify(x.data)); data._nama = x.nama;
+    data = JSON.parse(JSON.stringify(x.data)); data._nama = x.nama; rapikanSegmen();
     if (!data.ttd_tanggal || data.ttd_tanggal === x.tgl) data.ttd_tanggal = today();
     if (data.kr_auto && !data._awal && AWAL.every(fieldOK)) terusanFormulir();
     sig = null; cur = 0; visited.clear(); STEPS.forEach((_, i) => visited.add(i)); save();
@@ -968,6 +1004,12 @@ function pasangBar(){
   document.getElementById('ls').onclick = () => ganti('daftar', () => pasangDaftar(box, render));
 }
 
+let jenisSyarat = 'pu'; // daftar persyaratan yang sedang ditampilkan: 'pu' (PU dan BPU) atau 'jakon'
+function pilihSyarat(j){
+  jenisSyarat = j;
+  document.querySelectorAll('[data-syarat]').forEach(el => { el.hidden = el.dataset.syarat !== j; });
+  document.querySelectorAll('[data-jenis]').forEach(el => el.setAttribute('aria-pressed', el.dataset.jenis === j));
+}
 function renderHome(){
   const card = document.getElementById('card');
   card.innerHTML = `<div class="panel alur"><h2 style="margin-bottom:4px;text-wrap:balance">Alur Pelaporan JKK BPJS Ketenagakerjaan Cabang Berau</h2>
@@ -977,12 +1019,18 @@ function renderHome(){
           <div class="menu"><button type="button" id="m-awal"><b>Laporan Awal →</b><span>Isi data kecelakaan, teks laporannya dibuat otomatis.</span></button></div></li>
         <li><i>2</i><b>Laporan diteruskan ke rumah sakit</b>BPJS Ketenagakerjaan memberikan laporan ke rumah sakit.</li>
         <li><i>3</i><b>Lengkapi dokumen (Persyaratan JKK)</b>Perusahaan melengkapi semua dokumen berikut, <strong>maksimal 2x24 jam setelah kecelakaan</strong>.
+          <div class="jenis" role="group" aria-label="Jenis kepesertaan">
+            <button type="button" data-jenis="pu"><small>Persyaratan</small>PU dan BPU</button>
+            <button type="button" data-jenis="jakon"><small>Persyaratan</small>Jasa Konstruksi</button></div>
           <div class="req">
             <div class="here"><h3>Bisa dibuat di web ini</h3>
-              <ul><li>Form KK1.</li><li>Form KK2.</li><li>Surat Pernyataan PLKK.</li></ul>
+              <ul><li>Formulir KK1.</li><li>Formulir KK2.</li><li>Surat Pernyataan PLKK.</li></ul>
               <div class="menu"><button type="button" id="m-form"><b>Generate Formulir →</b><span>Isi sekali, langsung menjadi tiga PDF di atas.</span></button></div></div>
             <div><h3>Disiapkan oleh Perusahaan</h3>
-              <ul><li>KTP Tenaga Kerja.</li><li>Kartu BPJS Ketenagakerjaan.</li><li>Absen bulan berjalan saat kecelakaan disahkan dengan stempel dan tanda tangan perusahaan.</li>
+              <ul><li>KTP Tenaga Kerja.</li><li>Kartu BPJS Ketenagakerjaan.</li>
+                <li data-syarat="jakon">Form Pendaftaran Jasa Konstruksi.</li><li data-syarat="jakon">Surat Perintah Kerja.</li><li data-syarat="jakon">List Satuan Upah Pekerja.</li>
+                <li data-syarat="jakon">Formulir Perubahan Data Pekerja (jika ada perubahan).</li><li data-syarat="jakon">Bukti Pembayaran Iuran terakhir NPP PT.</li><li data-syarat="jakon">Absensi bulan berjalan.</li>
+                <li data-syarat="pu">Absen bulan berjalan saat kecelakaan disahkan dengan stempel dan tanda tangan perusahaan.</li>
                 <li>Kronologis kejadian menggunakan kop perusahaan disertai 2 orang saksi dan disahkan dengan stempel dan tanda tangan perusahaan (boleh menggunakan format laporan perusahaan).
                   <button type="button" class="tpl" id="tpl">⬇ Download template kronologis (Word)</button><span class="hint" id="tplmsg" role="status"></span></li>
                 <li>Surat polisi (khusus insiden lalu lintas).</li></ul></div>
@@ -991,12 +1039,15 @@ function renderHome(){
       </ol>
       <div class="awas"><h3>⚠ Penting</h3>
         <p>Semua file persyaratan <b>WAJIB</b> dikirim dalam bentuk soft file ke email<br><a href="mailto:${EMAIL_JKK}">${EMAIL_JKK}</a> <b class="due">maksimal 2x24 jam setelah kecelakaan.</b></p>
+        ${tombolEmail()}
         <p>Jika dokumen tidak dilengkapi dalam batas waktu tersebut, tagihan rumah sakit<br><b>menjadi tanggung jawab Pemberi Kerja/Tenaga Kerja</b>, serta<br><b>tagihan akan dikirimkan ke Pemberi Kerja/Tenaga Kerja untuk dibayarkan langsung ke Rumah Sakit</b>.</p>
         <p class="tks">Terima kasih.</p></div></div>`;
   if (daftar().length) {
     card.insertAdjacentHTML('beforeend', '<div class="panel simpanan"><h2 style="margin-bottom:4px">Data Tersimpan</h2><p class="hint" style="margin:0">Tekan <b>Buka</b> untuk melanjutkan pengisian di Generate Formulir.</p><div id="homelist"></div></div>');
     pasangDaftar(document.getElementById('homelist'), () => open_('form'));
   }
+  card.querySelectorAll('[data-jenis]').forEach(el => { el.onclick = () => pilihSyarat(el.dataset.jenis); });
+  pilihSyarat(jenisSyarat);
   document.getElementById('tpl').onclick = () => {
     saveFile('Template Kronologis Kejadian.docx', getForm(TPL_KRONO), 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
     document.getElementById('tplmsg').textContent = 'Template diunduh. Periksa folder Download.';
@@ -1019,11 +1070,12 @@ function renderAwal(){
 // Isian formulir yang asalnya dari Laporan Awal: dikunci supaya formulir selalu sama dengan teks laporan.
 const KUNCI = ['ps_nama','ps_nik','ps_jenis','kj_tanggal','kj_jam','kj_alamat','kronologis','akibat_bagian','faskes_nama'];
 const kunciAwal = () => Object.fromEntries(AWAL.filter(f => f.req).map(f => [f.k, data[f.k]]));
-const awalBerubah = () => !!data._awal && JSON.stringify(data._awal) !== JSON.stringify(kunciAwal());
+// Data yang disimpan sebelum segmen ada di Laporan Awal tetap dianggap sesuai.
+const awalBerubah = () => { if (!data._awal) return false; const k = kunciAwal(); return Object.keys(k).some(x => (x !== 'segmen' || 'segmen' in data._awal) && k[x] !== data._awal[x]); };
 function pasangKunci(){
   if (!data._awal) return;
   const card = document.getElementById('card');
-  const ada = STEPS[cur].fields.some(f => KUNCI.includes(f.k) && visible(f));
+  const ada = STEPS[cur].fields.some(f => (KUNCI.includes(f.k) || f.type === 'seg') && visible(f));
   KUNCI.forEach(k => card.querySelectorAll(`.grid [name="${k}"]`).forEach(el => {
     el.disabled = true;
     const fld = el.closest('.fld');
@@ -1058,7 +1110,8 @@ function showAwal(){
     <div class="note" style="margin-top:14px">⚠ ${AWAL_NOTE}
       <div style="margin-top:10px">${awalDeadlineHTML()}</div>
       <div style="margin-top:10px"><button type="button" class="btn pri" id="toform">Lanjut ke Generate Formulir →</button></div></div>`;
-  document.getElementById('awaltext').textContent = text;
+  // Bintang pada judul = huruf tebal di WhatsApp; di halaman ditampilkan langsung tebal.
+  document.getElementById('awaltext').innerHTML = esc(text).replace(/^\*(.+)\*$/m, '<b>$1</b>');
   // Tombol, bukan tautan, supaya nomornya tidak tampil di halaman (juga saat kursor diarahkan ke tombol).
   document.getElementById('wa').onclick = () => {
     const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`, w = window.open(url, '_blank');
@@ -1206,7 +1259,7 @@ function reviewHTML(){
   if (incomplete.length) h += `<div class="note" style="margin-bottom:14px">Masih ada bagian yang belum lengkap: ${incomplete.map(i=>`<a style="cursor:pointer;text-decoration:underline" data-go="${i}">${STEPS[i].title}</a>`).join(', ')}.</div>`;
   STEPS.slice(0,-1).forEach((s,i)=>{
     const rows = s.fields.filter(f=>visible(f) && !['note','info','needOne','deadline','sig'].includes(f.type))
-      .map(f=>{ const v = display(f); return `<dt>${f.label}</dt><dd class="${v?'':'empty'}">${v?esc(v):'— belum diisi —'}</dd>`; }).join('');
+      .map(f=>{ const v = display(f.type === 'seg' ? SEGMEN : f); return `<dt>${f.label}</dt><dd class="${v?'':'empty'}">${v?esc(v):'— belum diisi —'}</dd>`; }).join('');
     h += `<div class="review"><h3>${i+1}. ${s.title}<a data-go="${i}">Ubah</a></h3><dl>${rows}</dl></div>`;
   });
   h += `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
@@ -1261,11 +1314,8 @@ const FORMS = [
   }},
   // Hanya segmen, bagian 1-3 dan penandatangan; sisanya diisi tangan.
   { key:'kk2', label:'3a KK 2 (Tahap II)', file:'Formulir 3aKK2', make: () => {
-    const isPMI = data.segmen === 'PMI';
     const pick = ['segmen','pk_nama','pk_npp','pk_alamat','pk_kode','pk_telp','pk_hp','pk_kontak','ps_sapaan','ps_nama','ps_no','ps_nik','ps_jenis','kj_tanggal','ttd_kota','ttd_tanggal','ttd_nama','ttd_jabatan'];
     const d = Object.fromEntries(pick.map(k => [k, data[k]]));
-    d.pmi_waktu = isPMI ? data.pmi_waktu : '';
-    d.pmi_negara = isPMI && data.pmi_waktu==='selama' ? data.pmi_negara : '';
     return fillForm3aKK2(PDFLib, getForm(FORM2), d, sig);
   }},
   { key:'plkk', label:'Surat Pernyataan PLKK', file:'Surat Pernyataan PLKK', make: () =>
@@ -1293,7 +1343,7 @@ async function generate(){
     ];
     const blobs = [...pdfs, pdfAll];
     document.getElementById('pv').innerHTML = `
-      <div class="info" style="margin-bottom:10px">Ketiga dokumen berhasil dibuat. 3 KK 1 dicetak 4 rangkap, centang dokumen yang dilampirkan pada bagian 8, lalu ditandatangani dan distempel. Pada 3a KK 2, bagian 4–10 dilengkapi manual setelah kondisi akhir peserta diketahui, lalu ditandatangani dan distempel. Surat Pernyataan PLKK dapat langsung dicetak dan ditandatangani.<br><b>Setelah itu:</b> kirim semua berkas persyaratan JKK ke <a href="mailto:${EMAIL_JKK}">${EMAIL_JKK}</a>, maksimal 2x24 jam setelah kecelakaan.</div>
+      <div class="info" style="margin-bottom:10px">Ketiga dokumen berhasil dibuat. 3 KK 1 dicetak 4 rangkap, centang dokumen yang dilampirkan pada bagian 8, lalu ditandatangani dan distempel. Pada 3a KK 2, bagian 4–10 dilengkapi manual setelah kondisi akhir peserta diketahui, lalu ditandatangani dan distempel. Surat Pernyataan PLKK dapat langsung dicetak dan ditandatangani.<br><b>Setelah itu:</b> lengkapi berkas persyaratan lainnya, lalu kirim semuanya lewat tombol <b>Buat email</b> di halaman awal, maksimal 2x24 jam setelah kecelakaan.</div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px">
         ${files.map((f,i)=>`<button type="button" class="btn ${i<FORMS.length?'pri':'sec'}" data-save="${i}" data-dl="${f.key}">⬇ ${f.label}</button>`).join('')}
       </div>
