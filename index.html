@@ -714,16 +714,16 @@ const STEPS = [
 // Kunci isian sengaja sama dengan STEPS, jadi datanya langsung terpakai di Generate Formulir.
 const WA_NUMBER = NOMOR_WA.replace(/\D/g, '').replace(/^0/, '62'); // nomornya diatur di baris paling atas file
 const AWAL = [
-  {k:'ps_nama', label:'Nama', req:true, full:true},
-  {k:'ps_nik', label:'NIK', req:true},
-  {k:'ps_jenis', label:'Pekerjaan', req:true},
-  {k:'kj_tanggal', label:'Tgl kejadian', type:'date', req:true},
-  {k:'kj_jam', label:'Jam kejadian', type:'time', req:true},
-  {k:'kj_alamat', label:'Lokasi kejadian', req:true, full:true, type:'textarea-s', max:120},
+  {k:'ps_nama', label:'Nama', req:true, full:true, hint:'Nama Tenaga Kerja yang mengalami kecelakaan.'},
+  {k:'ps_nik', label:'NIK', req:true, hint:'NIK Tenaga Kerja yang mengalami kecelakaan.'},
+  {k:'ps_jenis', label:'Pekerjaan/Jabatan', req:true, hint:'Pekerjaan/jabatan Tenaga Kerja yang mengalami kecelakaan.'},
+  {k:'kj_tanggal', label:'Tgl kejadian Kecelakaan', type:'date', req:true},
+  {k:'kj_jam', label:'Jam kejadian Kecelakaan', type:'time', req:true},
+  {k:'kj_alamat', label:'Lokasi kejadian Kecelakaan', req:true, full:true, type:'textarea-s', max:120},
   {k:'kronologis', label:'Kronologis', type:'textarea', req:true, full:true},
   {k:'akibat_bagian', label:'Bagian tubuh cedera', req:true, full:true, max:40},
-  {k:'rujuk_tanggal', label:'Tgl rujuk berobat PLKK', type:'date', req:true},
-  {k:'faskes_nama', label:'Nama PLKK', req:true, max:40},
+  {k:'faskes_nama', label:'Nama PLKK', req:true, max:40, hint:'PLKK = Pusat Layanan Kecelakaan Kerja, yaitu Rumah Sakit tujuan.'},
+  {k:'rujuk_tanggal', label:'Tgl rujuk berobat PLKK', type:'date', req:true, hint:'Tanggal berobat ke Rumah Sakit tujuan (PLKK).'},
 ];
 const AWAL_NOTE = '<b>Laporan awal ini hanya untuk notifikasi ke rumah sakit.</b> Setelah mengirimnya, Anda tetap harus lanjut ke <b>Generate Formulir</b> dan melengkapi berkas lainnya.';
 const tglID = iso => { const [y,m,d] = iso.split('-').map(Number); return `${d} ${['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'][m-1]} ${y}`; };
@@ -731,14 +731,14 @@ const awalText = () => { const t = k => String(data[k]||'').trim(); return `Lapo
 
 Nama : ${t('ps_nama')}
 NIK : ${t('ps_nik')}
-Pekerjaan : ${t('ps_jenis')}
-Tgl kejadian : ${tglID(t('kj_tanggal'))}
-Jam kejadian : ${t('kj_jam')}
-Lokasi kejadian : ${t('kj_alamat')}
+Pekerjaan/Jabatan : ${t('ps_jenis')}
+Tgl kejadian Kecelakaan : ${tglID(t('kj_tanggal'))}
+Jam kejadian Kecelakaan : ${t('kj_jam')}
+Lokasi kejadian Kecelakaan : ${t('kj_alamat')}
 Kronologis : ${t('kronologis')}
 Bagian tubuh cedera : ${t('akibat_bagian')}
-Tgl rujuk berobat PLKK : ${tglID(t('rujuk_tanggal'))}
 Nama PLKK : ${t('faskes_nama')}
+Tgl rujuk berobat PLKK : ${tglID(t('rujuk_tanggal'))}
 
 dengan ini saya menyatakan bersedia untuk melengkapi berkas sesuai ketentuan yaitu 2x24 jam sejak saya mengirimkan laporan awal ini. Bila berkas tidak dilengkapi sesuai ketentuan, maka saya bersedia menjadi penjamin untuk biaya yang ditagihkan ke rumah sakit.`; };
 
