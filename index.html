@@ -89,7 +89,20 @@ input:focus,select:focus,textarea:focus{outline:2px solid #9cc3ef;border-color:v
 .ktp .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .ktp input{position:absolute;opacity:0;width:1px;height:1px}
 .ktp input:focus-visible+label{outline:3px solid #9cc3ea}
-.ktp img{display:block;max-width:220px;max-height:150px;border-radius:6px;margin-top:10px}
+.ktp img{display:block;max-width:220px;max-height:150px;border-radius:6px}
+.ktpfoto{display:block;margin-top:10px;padding:0;border:0;background:none;font:inherit;font-size:14px;font-weight:600;color:var(--brand);text-align:left;cursor:zoom-in}
+.ktpfoto[hidden]{display:none}
+.ktpfoto span{display:flex;align-items:center;gap:6px;min-height:36px}
+.ktpfoto svg{width:18px;height:18px;flex:none}
+.ktpfoto:focus-visible{outline:3px solid #9cc3ea;outline-offset:3px;border-radius:6px}
+.lihat{margin:auto;padding:0;border:0;background:none;max-width:none;max-height:none;width:fit-content;color:#fff;overflow:visible}
+.lihat::backdrop{background:rgba(10,20,35,.82)}
+.lihat .bingkai{overflow:auto;max-width:94vw;max-height:78vh;border-radius:10px;background:#fff}
+.lihat img{display:block;width:min(94vw,1000px);max-height:78vh;object-fit:contain;cursor:zoom-in}
+.lihat .bingkai.besar img{width:min(230vw,2000px);max-width:none;max-height:none;cursor:zoom-out}
+.lihat .bawah{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:94vw;margin-top:10px;font-size:14px;line-height:1.4}
+.lihat .bawah button{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:10px;background:#fff;color:#1b2a3d;font:inherit;font-weight:700;cursor:pointer}
+.lihat .bawah button:focus-visible{outline:3px solid #9cc3ea;outline-offset:2px}
 .ktp .info,.ktp .note{margin-top:10px}
 .sig-prev{margin-top:8px;max-height:60px;border:1px dashed #c9d2df;border-radius:6px;padding:4px;background:#fff;display:none}
 .jenis{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:460px;margin-top:14px;padding:5px;background:#eef1f6;border-radius:12px}
@@ -835,10 +848,11 @@ const STEPS = [
 ];
 
 // ---------------- Laporan awal (teks WhatsApp ke rumah sakit) ----------------
+const PAKAI_KTP = false; // unggah dan baca foto KTP
 // Urutan layar Laporan Awal: [judul, isian].
 const LAYAR = [
   ['Segmen kepesertaan', ['segmen']],
-  ['Identitas Tenaga Kerja', ['_ktp','ps_nama','ps_nik','ps_jenis']],
+  ['Identitas Tenaga Kerja', [...(PAKAI_KTP ? ['_ktp'] : []),'ps_nama','ps_nik','ps_jenis']],
   ['Waktu dan lokasi kejadian', ['kj_tanggal','kj_jam','_n_48','kj_alamat']],
   ['Kronologis', ['_kr','kr_situasi','kr_kegiatan','kr_kejadian','akibat_bagian','_krprev']],
   ['Rumah Sakit tujuan (PLKK)', ['faskes_nama','rujuk_tanggal']],
@@ -1062,6 +1076,7 @@ function pilihEmail(id){
     <small class="lampir">${petunjuk ? `${petunjuk}<b>Punya beberapa akun?</b> Setelah email baru terbuka, ketuk alamat pada baris <b>Dari (From)</b> untuk memilih akun pengirim.</small><small class="lampir">` : ''}<b>Berkas belum terlampir otomatis.</b> Lampirkan semua file persyaratan sebelum menekan kirim.</small></div>`;
 }
 // ---------------- Foto KTP: isi NIK dan nama otomatis ----------------
+// Dimatikan lewat PAKAI_KTP (di atas LAYAR) sampai pembacanya matang. Kalau dinyalakan lagi, ktp.js harus ikut diunggah.
 // Fotonya disimpan di IndexedDB perangkat ini; data hanya menyimpan nomor fotonya (data.ktp.id).
 // Pembacanya (ktp.js, sekitar 3 MB) baru diambil ketika foto KTP dipilih.
 const fotoKtp = (() => {
@@ -1073,6 +1088,7 @@ const fotoKtp = (() => {
     async ambil(id) { if (!id) return ''; if (!sementara.has(id)) { const f = await jalan('readonly', s => s.get(id)).catch(() => ''); if (f) sementara.set(id, f); } return sementara.get(id) || ''; },
     // Foto yang tidak dipakai isian sekarang maupun data tersimpan dihapus.
     async rapikan() {
+      if (!PAKAI_KTP) return;
       const dipakai = new Set([data, ...daftar().map(x => x.data)].map(d => d.ktp && d.ktp.id));
       for (const id of [...sementara.keys()]) if (!dipakai.has(id)) sementara.delete(id);
       const ada = await jalan('readonly', s => s.getAllKeys()).catch(() => []);
@@ -1083,20 +1099,38 @@ const fotoKtp = (() => {
 let ktpPesan = null, ktpGiliran = 0; // ktpPesan: {jenis:'info'|'note', teks, sibuk}
 function ktpHTML(){
   const sibuk = ktpPesan && ktpPesan.sibuk;
+  // Di HP dan tablet ada tombol kamera sendiri, karena pemilih foto Android tidak selalu menawarkan kamera.
+  const kamera = matchMedia('(pointer:coarse)').matches, mati = sibuk ? 'disabled' : '', pudar = sibuk ? 'style="opacity:.5"' : '';
   return `<label class="f">Foto KTP (opsional)</label>
-    <div class="hint" style="margin:0 0 10px">NIK dan nama akan terisi otomatis bila KTP terbaca dengan jelas.</div>
-    <div class="row"><input type="file" id="ktpfile" accept="image/*" ${sibuk ? 'disabled' : ''}><label class="btn sec" for="ktpfile" ${sibuk ? 'style="opacity:.5"' : ''}>${data.ktp ? 'Ganti foto KTP' : 'Pilih foto KTP'}</label>
+    <div class="hint" style="margin:0 0 10px">NIK, nama, dan tanggal lahir akan terisi otomatis bila KTP terbaca dengan jelas.${kamera ? ' Saat memotret, pastikan KTP memenuhi layar, rata, terang, dan tidak silau.' : ''}</div>
+    <div class="row">${kamera ? `<input type="file" id="ktpkamera" accept="image/*" capture="environment" ${mati}><label class="btn sec" for="ktpkamera" ${pudar}>Ambil foto dengan kamera</label>` : ''}<input type="file" id="ktpfile" accept="image/*" ${mati}><label class="btn sec" for="ktpfile" ${pudar}>${kamera ? 'Pilih dari galeri' : data.ktp ? 'Ganti foto KTP' : 'Pilih foto KTP'}</label>
     ${data.ktp ? '<button type="button" class="btn ghost" id="ktpdel">Hapus foto KTP</button>' : ''}</div>
     <div role="status">${ktpPesan ? `<div class="${ktpPesan.jenis}">${ktpPesan.teks}</div>` : ''}</div>
-    ${data.ktp ? '<img id="ktpimg" alt="Foto KTP yang dilampirkan" hidden>' : ''}`;
+    ${data.ktp ? '<button type="button" class="ktpfoto" id="ktpbesar" hidden><img id="ktpimg" alt="Foto KTP yang dilampirkan"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 8v5M8 10.5h5"/></svg>Perbesar foto</span></button>' : ''}`;
+}
+// Foto KTP diperbesar di atas formulir. Klik di luar foto, tombol Tutup, atau Esc mengembalikan ke formulir.
+function lihatFoto(src){
+  const d = document.createElement('dialog'); d.className = 'lihat'; d.setAttribute('aria-label', 'Foto KTP');
+  d.innerHTML = '<div class="bingkai"><img alt="Foto KTP yang dilampirkan"></div><div class="bawah"><span>Klik foto untuk memperbesar lagi. Klik di luar foto untuk kembali ke formulir.</span><button type="button" autofocus>Tutup</button></div>';
+  const b = d.querySelector('.bingkai'), img = d.querySelector('img'), tutup = () => d.close();
+  img.src = src;
+  d.onclick = e => {
+    if (e.target !== img) return tutup();
+    const k = img.getBoundingClientRect(), x = (e.clientX - k.left) / k.width, y = (e.clientY - k.top) / k.height;
+    if (b.classList.toggle('besar')) { b.scrollLeft = x * b.scrollWidth - b.clientWidth / 2; b.scrollTop = y * b.scrollHeight - b.clientHeight / 2; }
+  };
+  d.onclose = () => { removeEventListener('hashchange', tutup); d.remove(); };
+  addEventListener('hashchange', tutup);
+  document.body.appendChild(d); d.showModal();
 }
 function gambarKtp(){ const k = document.getElementById('ktp'); if (k) { k.innerHTML = ktpHTML(); pasangKtp(); } }
 function pasangKtp(){
-  const inp = document.getElementById('ktpfile'); if (!inp) return;
-  inp.onclick = () => { muatPembacaKtp().catch(() => {}); }; // mulai diambil selagi foto dipilih
-  inp.onchange = () => { if (inp.files[0]) prosesKtp(inp.files[0]); };
+  for (const inp of document.querySelectorAll('#ktpfile, #ktpkamera')) {
+    inp.onclick = () => { muatPembacaKtp().catch(() => {}); }; // mulai diambil selagi foto dipilih
+    inp.onchange = () => { if (inp.files[0]) prosesKtp(inp.files[0]); };
+  }
   const del = document.getElementById('ktpdel'); if (del) del.onclick = () => { delete data.ktp; ktpPesan = null; save(); fotoKtp.rapikan(); gambarKtp(); };
-  const img = document.getElementById('ktpimg'); if (img) fotoKtp.ambil(data.ktp.id).then(f => { if (f && img.isConnected) { img.src = f; img.hidden = false; } });
+  const img = document.getElementById('ktpimg'); if (img) fotoKtp.ambil(data.ktp.id).then(f => { if (f && img.isConnected) { const b = document.getElementById('ktpbesar'); img.src = f; b.hidden = false; b.onclick = () => lihatFoto(f); } });
 }
 let ktpMuat = null;
 function muatPembacaKtp(){
@@ -1107,7 +1141,7 @@ function muatPembacaKtp(){
 }
 async function prosesKtp(file){
   const giliran = ++ktpGiliran, pesan = (jenis, teks, sibuk) => { ktpPesan = { jenis, teks, sibuk }; gambarKtp(); };
-  let h = { nik: '', nama: '' }, gagalMuat = false;
+  let h = { nik: '', nama: '', lahir: '' }, gagalMuat = false;
   pesan('info', 'Menyiapkan pembaca KTP…', true);
   try { await muatPembacaKtp(); } catch(e) { gagalMuat = true; }
   if (giliran !== ktpGiliran) return;
@@ -1115,18 +1149,21 @@ async function prosesKtp(file){
   if (giliran !== ktpGiliran) return; // isian sudah diganti selagi KTP dibaca
   // Isian dari foto sebelumnya tidak boleh tertinggal kalau foto barunya milik orang lain.
   const lama = data.ktp || {}, isi = (k, baru, dulu) => { if (baru) data[k] = baru; else if (dulu && data[k] === dulu) data[k] = ''; };
-  isi('ps_nik', h.nik, lama.nik); isi('ps_nama', h.nama, lama.nama);
-  if (h.foto) data.ktp = { id: fotoKtp.simpan(h.foto), nik: h.nik, nama: h.nama }; else delete data.ktp;
+  isi('ps_nik', h.nik, lama.nik); isi('ps_nama', h.nama, lama.nama); isi('ps_lahir', h.lahir, lama.lahir);
+  if (h.foto) data.ktp = { id: fotoKtp.simpan(h.foto), nik: h.nik, nama: h.nama, lahir: h.lahir }; else delete data.ktp;
   save(); fotoKtp.rapikan();
   const manual = 'Silakan ketik NIK dan nama secara manual.';
   if (gagalMuat) ktpPesan = { jenis: 'note', teks: `<b>Pembaca KTP tidak dapat dimuat.</b> Periksa koneksi internet, lalu coba lagi. ${manual}` };
   else if (h.nik && h.nama) ktpPesan = { jenis: 'info', teks: '<b>NIK dan nama sudah terisi dari KTP.</b> Mohon cocokkan kembali dengan KTP.' };
   else if (h.nik || h.nama) ktpPesan = { jenis: 'note', teks: `<b>${h.nik ? 'NIK sudah terisi' : 'Nama sudah terisi'} dari KTP, tetapi ${h.nik ? 'nama' : 'NIK'} tidak terbaca dengan jelas.</b> Silakan ketik ${h.nik ? 'nama' : 'NIK'} secara manual, dan cocokkan kembali dengan KTP.` };
   else ktpPesan = { jenis: 'note', teks: `<b>KTP tidak dapat terbaca.</b> ${manual}` };
+  // Tanggal lahir tidak ditanyakan di Laporan Awal; hasilnya dipakai di Data Peserta pada formulir.
+  if (h.nik || h.nama) ktpPesan.teks += h.lahir ? ` Tanggal lahir <b>${tglID(h.lahir)}</b> akan terisi otomatis di formulir.` : ' Tanggal lahir tidak terbaca dengan jelas dan dapat diisi nanti di formulir.';
   if (page() === 'awal') render();
 }
 // Halaman 4 PDF: foto KTP di tengah atas kertas A4.
 async function tambahHalamanKtp(pdf){
+  if (!PAKAI_KTP) return false;
   const foto = await fotoKtp.ambil(data.ktp && data.ktp.id); if (!foto) return false;
   const g = await pdf.embedJpg(foto), hal = pdf.addPage([595.28, 841.89]), k = Math.min(420 / g.width, 420 / g.height), f = await pdf.embedFont(PDFLib.StandardFonts.HelveticaBold);
   const judul = 'KTP Tenaga Kerja';
@@ -1136,7 +1173,7 @@ async function tambahHalamanKtp(pdf){
 }
 // ---------------- Simpan data dengan nama (di browser perangkat ini saja) ----------------
 const SIMPAN_KEY = 'kk1-data-tersimpan-v1';
-const SIMPAN_NOTE = 'Data hanya tersimpan di browser perangkat ini dan tidak dikirim ke mana pun. Foto KTP ikut tersimpan jika ada, sedangkan gambar tanda tangan tidak. Hindari menyimpan data di perangkat umum.';
+const SIMPAN_NOTE = 'Data hanya tersimpan di browser perangkat ini dan tidak dikirim ke mana pun. Gambar tanda tangan tidak ikut tersimpan. Hindari menyimpan data di perangkat umum.';
 function daftar(){ try { const l = JSON.parse(localStorage.getItem(SIMPAN_KEY) || '[]'); return Array.isArray(l) ? l : []; } catch(e) { return []; } }
 function tulisDaftar(l){ try { localStorage.setItem(SIMPAN_KEY, JSON.stringify(l)); return true; } catch(e) { return false; } }
 // Tombol yang perlu ditekan dua kali, untuk tindakan yang menimpa atau menghapus data.
@@ -1418,7 +1455,7 @@ function render(){
 function bind(){
   const card = document.getElementById('card');
   card.querySelectorAll('input,select,textarea').forEach(el=>{
-    if (el.id==='sigfile' || el.id==='ktpfile') return;
+    if (['sigfile', 'ktpfile', 'ktpkamera'].includes(el.id)) return;
     const k = el.name;
     const onChange = () => {
       if (el.type==='checkbox') data[k] = el.checked;
@@ -1561,7 +1598,7 @@ async function generate(){
     const who = (data.ps_nama||'peserta').replace(/[^A-Za-z0-9\u00C0-\u024F _-]/g,'').trim();
     const tgl = data.kj_tanggal || '';
     document.getElementById('pv').innerHTML = `
-      <div class="info" style="margin-bottom:12px"><b>Ketiga dokumen berhasil dibuat!</b>${adaKtp ? ' Foto KTP dilampirkan pada halaman 4.' : data.ktp ? ' Foto KTP tidak ditemukan di perangkat ini sehingga tidak dilampirkan.' : ''}<br><b>Setelah itu:</b> lengkapi berkas persyaratan lainnya, lalu unggah semuanya ke <b>SIPP</b> atau, sebagai alternatif, kirim lewat <b>email</b>. Tombolnya ada di <b>Beranda</b>, bagian <b>Lengkapi dokumen</b>. Batas waktunya maksimal 2x24 jam setelah kecelakaan.</div>
+      <div class="info" style="margin-bottom:12px"><b>Ketiga dokumen berhasil dibuat!</b>${adaKtp ? ' Foto KTP dilampirkan pada halaman 4.' : PAKAI_KTP && data.ktp ? ' Foto KTP tidak ditemukan di perangkat ini sehingga tidak dilampirkan.' : ''}<br><b>Setelah itu:</b> lengkapi berkas persyaratan lainnya, lalu unggah semuanya ke <b>SIPP</b> atau, sebagai alternatif, kirim lewat <b>email</b>. Tombolnya ada di <b>Beranda</b>, bagian <b>Lengkapi dokumen</b>. Batas waktunya maksimal 2x24 jam setelah kecelakaan.</div>
       <button type="button" class="btn pri" id="unduh">⬇ Download</button>
       <div class="hint" id="dlmsg" role="status" style="min-height:1em"></div><div class="hint" id="rwinfo" role="status"></div>`;
     const catatan = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), nama: data.ps_nama || 'Peserta', kejadian: tgl, file: `Formulir JKK - ${who} - ${tgl}.pdf`, pdf: pdfAll };
