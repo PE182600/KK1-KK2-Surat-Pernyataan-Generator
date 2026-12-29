@@ -88,7 +88,15 @@ input:focus,select:focus,textarea:focus{outline:2px solid #9cc3ef;border-color:v
 .ktp{border:1px dashed #b9c6d6;border-radius:10px;padding:12px;background:#f8fafc}
 .ktp .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .ktp input{position:absolute;opacity:0;width:1px;height:1px}
-.ktp input:focus-visible+label{outline:3px solid #9cc3ea}
+.ktp .row{gap:20px}
+.bulat{display:inline-flex;flex-direction:column;align-items:center;gap:6px;min-width:60px;padding:0;border:0;background:none;font-family:inherit;font-size:13px;font-weight:600;line-height:1.2;color:#3d4a43;cursor:pointer}
+.bulat i{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#0b6b3a;color:#fff;box-shadow:0 2px 6px rgba(11,107,58,.28);transition:transform .15s,background .15s}
+.bulat svg{width:26px;height:26px}
+.bulat:hover i{background:#095a31}
+.bulat:active i{transform:scale(.94)}
+.bulat[disabled],.ktp input:disabled+.bulat{cursor:default}
+.bulat:focus-visible{outline:none}
+.bulat:focus-visible i,.ktp input:focus-visible+.bulat i{outline:3px solid #9cc3ea;outline-offset:2px}
 .ktp img{display:block;max-width:220px;max-height:150px;border-radius:6px}
 .ktpfoto{display:block;margin-top:10px;padding:0;border:0;background:none;font:inherit;font-size:14px;font-weight:600;color:var(--brand);text-align:left;cursor:zoom-in}
 .ktpfoto[hidden]{display:none}
@@ -103,6 +111,19 @@ input:focus,select:focus,textarea:focus{outline:2px solid #9cc3ef;border-color:v
 .lihat .bawah{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:94vw;margin-top:10px;font-size:14px;line-height:1.4}
 .lihat .bawah button{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:10px;background:#fff;color:#1b2a3d;font:inherit;font-weight:700;cursor:pointer}
 .lihat .bawah button:focus-visible{outline:3px solid #9cc3ea;outline-offset:2px}
+#jepret{border:0;margin:0;padding:0;max-width:none;max-height:none;position:fixed;inset:0;width:100%;height:100%;overflow:hidden;background:#000;color:#fff}
+#jepret video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#jepret .pas{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:min(92vw,calc(56vh*85.6/54),900px);max-width:none;max-height:none;aspect-ratio:85.6/54;overflow:visible;border:3px solid #fff;border-radius:14px;box-shadow:0 0 0 200vmax rgba(0,0,0,.55);pointer-events:none}
+#jepret .pas i{position:absolute;right:3%;top:14%;width:26%;height:56%;border:2px dashed rgba(255,255,255,.75);border-radius:6px}
+#jepret p{position:absolute;z-index:1;left:0;right:0;top:0;margin:0;padding:max(16px,env(safe-area-inset-top)) 20px 12px;text-align:center;font-size:16px;text-shadow:0 0 6px #000}
+#jepret nav{position:absolute;z-index:1;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:12px 16px max(20px,env(safe-area-inset-bottom))}
+#jepret nav button{min-height:52px;padding:0 18px;border:2px solid #fff;border-radius:10px;background:rgba(0,0,0,.6);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+#jepret nav button:focus-visible{outline:3px solid #9cc3ea;outline-offset:2px}
+#jepret nav .ambil{background:#fff;color:#0b3f78;padding:0 28px}
+@media(orientation:portrait){#jepret nav .ambil{order:-1;flex:0 0 100%}}
+#jepret nav button:disabled{opacity:.5}
+#jepret.gagal video,#jepret.gagal .pas,#jepret.gagal .ambil{display:none}
+#jepret.gagal p{top:30%}
 .ktp .info,.ktp .note{margin-top:10px}
 .sig-prev{margin-top:8px;max-height:60px;border:1px dashed #c9d2df;border-radius:6px;padding:4px;background:#fff;display:none}
 .jenis{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:460px;margin-top:14px;padding:5px;background:#eef1f6;border-radius:12px}
@@ -289,7 +310,7 @@ h2.bagian+.sub{font-size:15px;margin-bottom:18px}
 </style>
 </head>
 <body>
-<template id="gambar"><svg class="photo" viewBox="0 0 640 300" role="img" aria-label="Ilustrasi kartun gedung kantor dengan papan nama Berau" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+<template id="gambar"><svg class="photo" viewBox="0 0 640 300" role="img" aria-label="Ilustrasi kartun gedung kantor dengan papan nama Berau" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" xmlns:c2pa="http://c2pa.org/manifest">
 <defs><linearGradient id="kl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4aa8ea"/><stop offset="1" stop-color="#c9ecfb"/></linearGradient><clipPath id="kk"><path d="M106 98L540 98L556 304L88 304Z"/></clipPath></defs>
 <rect width="640" height="300" fill="url(#kl)"/><circle cx="596" cy="40" r="23" fill="#ffd34d"/><circle cx="596" cy="40" r="32" fill="#ffd34d" opacity=".3"/>
 <g fill="#fff"><path d="M-10 118q4-24 28-20 10-22 32-12 20 2 16 32z"/><path d="M574 128q2-20 22-18 12-18 30-6 22 0 20 24z" opacity=".95"/></g>
@@ -338,7 +359,7 @@ h2.bagian+.sub{font-size:15px;margin-bottom:18px}
 <g><clipPath id="kn"><path d="M146 236Q144 230 151 230Q315 219 482 230Q489 230 488 237L484 284Q483 289 477 289Q316 281 157 289Q151 289 150 284Z"/></clipPath><g clip-path="url(#kn)"><rect x="140" y="215" width="360" height="80" fill="#f7f9fb"/><path d="M352 215h40l-44 80h-40z" fill="#f9d71c"/><path d="M382 215h30l-20 38-34 42h-20z" fill="#2f6fc4"/><path d="M398 215H500V295H342z" fill="#0f7a4b"/><path d="M328 258h40l-20 37h-40z" fill="#54b948"/></g>
 <path d="M146 236Q144 230 151 230Q315 219 482 230Q489 230 488 237L484 284Q483 289 477 289Q316 281 157 289Q151 289 150 284Z" fill="none" stroke="#22324d" stroke-width="4" stroke-linejoin="round"/></g>
 <text x="240" y="272" text-anchor="middle" font-family="Arial Black,Arial,Helvetica,sans-serif" font-weight="900" font-size="39" letter-spacing="2" fill="#22324d">BERAU</text>
-<g fill="#3f9b57" stroke="#22324d" stroke-width="3.5" stroke-linejoin="round"><path d="M-6 306q-4-34 24-32 8-22 30-12 24-6 26 18 18 4 14 28z"/><path d="M552 306q0-26 22-26 8-22 32-12 24-4 24 16 16 4 14 24z"/></g><g fill="#ff7b8a"><circle cx="24" cy="286" r="4.5"/><circle cx="52" cy="280" r="4.5"/><circle cx="596" cy="284" r="4.5"/><circle cx="620" cy="292" r="4.5"/></g></svg></template>
+<g fill="#3f9b57" stroke="#22324d" stroke-width="3.5" stroke-linejoin="round"><path d="M-6 306q-4-34 24-32 8-22 30-12 24-6 26 18 18 4 14 28z"/><path d="M552 306q0-26 22-26 8-22 32-12 24-4 24 16 16 4 14 24z"/></g><g fill="#ff7b8a"><circle cx="24" cy="286" r="4.5"/><circle cx="52" cy="280" r="4.5"/><circle cx="596" cy="284" r="4.5"/><circle cx="620" cy="292" r="4.5"/></g><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYToxYzBlZjgzOC05MjBhLTQwYWUtOTNhNC05MTNiYmRiZWYxYjMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaBXITJwH+g2QLm9CNOjl1JkAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDoxOThhYzMxYi0wZDI1LTQ0OTgtYjA2MC1iNjdlMTMxMGEwNWVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo8OMR4AEuWHsXtJzzJpEbaQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg0YPcArT8G+Pwe311n3OjsfPYGVfk50+5isGPTU39i6+kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaHb+SyXD1YO+PlQQrMGBiroAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYICr7JebhBnF0f2QmBdgOooQFlIZj/RdT80+LZBcRUJ3FZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSCRZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjFjMGVmODM4LTkyMGEtNDBhZS05M2E0LTkxM2JiZGJlZjFiMy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjFjYWQ5OWUzLTY0ZTYtNDM0Zi05YTRmLWMwZGVkYjhkZmEyNXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDRg9wCtPwb4/B7fXWfc6Ox89gZV+TnT7mKwY9NTf2Lr6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggq0TrO80CvnGyqfMfYb/AwkHm5Orz2emdLKi8XkOZ8l6iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggi2yqNlg+m8IV6KutIRUrp59tLEb31fi+iT+dpBMzVIx0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQGVfFJy/btspCuN+1m4iknP/FUaEDruQ9YwQ00KElawFcd6ZSzKR7dEbPDQKauY1S4482yM+2YcVNh3rhzHpVDA=</c2pa:manifest></metadata></svg></template>
 <header class="kepala"><div class="in" id="kepala"></div></header>
 
 <noscript><div style="max-width:980px;margin:16px auto;padding:14px 16px;background:#fff7e6;border:1px solid #f5d9a8;border-radius:10px;color:#6b4206;font-size:15px">
@@ -848,7 +869,7 @@ const STEPS = [
 ];
 
 // ---------------- Laporan awal (teks WhatsApp ke rumah sakit) ----------------
-const PAKAI_KTP = false; // unggah dan baca foto KTP
+const PAKAI_KTP = true; // unggah dan baca foto KTP; ktp.js harus ikut diunggah
 // Urutan layar Laporan Awal: [judul, isian].
 const LAYAR = [
   ['Segmen kepesertaan', ['segmen']],
@@ -1076,7 +1097,7 @@ function pilihEmail(id){
     <small class="lampir">${petunjuk ? `${petunjuk}<b>Punya beberapa akun?</b> Setelah email baru terbuka, ketuk alamat pada baris <b>Dari (From)</b> untuk memilih akun pengirim.</small><small class="lampir">` : ''}<b>Berkas belum terlampir otomatis.</b> Lampirkan semua file persyaratan sebelum menekan kirim.</small></div>`;
 }
 // ---------------- Foto KTP: isi NIK dan nama otomatis ----------------
-// Dimatikan lewat PAKAI_KTP (di atas LAYAR) sampai pembacanya matang. Kalau dinyalakan lagi, ktp.js harus ikut diunggah.
+// Bisa dimatikan lewat PAKAI_KTP (di atas LAYAR). Selama menyala, ktp.js harus ikut diunggah di samping index.html.
 // Fotonya disimpan di IndexedDB perangkat ini; data hanya menyimpan nomor fotonya (data.ktp.id).
 // Pembacanya (ktp.js, sekitar 3 MB) baru diambil ketika foto KTP dipilih.
 const fotoKtp = (() => {
@@ -1101,10 +1122,10 @@ function ktpHTML(){
   const sibuk = ktpPesan && ktpPesan.sibuk;
   // Di HP dan tablet ada tombol kamera sendiri, karena pemilih foto Android tidak selalu menawarkan kamera.
   const kamera = matchMedia('(pointer:coarse)').matches, mati = sibuk ? 'disabled' : '', pudar = sibuk ? 'style="opacity:.5"' : '';
+  const ikon = d => `<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg></i>`;
   return `<label class="f">Foto KTP (opsional)</label>
-    <div class="hint" style="margin:0 0 10px">NIK, nama, dan tanggal lahir akan terisi otomatis bila KTP terbaca dengan jelas.${kamera ? ' Saat memotret, pastikan KTP memenuhi layar, rata, terang, dan tidak silau.' : ''}</div>
-    <div class="row">${kamera ? `<input type="file" id="ktpkamera" accept="image/*" capture="environment" ${mati}><label class="btn sec" for="ktpkamera" ${pudar}>Ambil foto dengan kamera</label>` : ''}<input type="file" id="ktpfile" accept="image/*" ${mati}><label class="btn sec" for="ktpfile" ${pudar}>${kamera ? 'Pilih dari galeri' : data.ktp ? 'Ganti foto KTP' : 'Pilih foto KTP'}</label>
-    ${data.ktp ? '<button type="button" class="btn ghost" id="ktpdel">Hapus foto KTP</button>' : ''}</div>
+    <div class="hint" style="margin:0 0 10px">NIK, nama, dan tanggal lahir akan terisi otomatis bila KTP terbaca dengan jelas.${kamera ? ' Saat memotret, paskan KTP di dalam bingkai dan pastikan tulisannya tajam serta tidak silau.' : ''}</div>
+    <div class="row">${kamera ? `<input type="file" id="ktpkamera" accept="image/*" capture="environment" tabindex="-1" aria-hidden="true" ${mati}><button type="button" class="bulat" id="ktpjepret" ${mati} ${pudar}>${ikon('<path d="M4 8h3.200l1.600-2.500h6.400L16.800 8H20a1.500 1.500 0 0 1 1.500 1.500v8A1.500 1.500 0 0 1 20 19H4a1.500 1.500 0 0 1-1.500-1.500v-8A1.500 1.500 0 0 1 4 8z"/><circle cx="12" cy="13.200" r="3.400"/>')}Kamera</button>` : ''}<input type="file" id="ktpfile" accept="image/*" ${mati}><label class="bulat" for="ktpfile" ${pudar}>${ikon('<path d="M12 15.500V4.500M7.500 9 12 4.500 16.500 9M4.500 15v3A1.500 1.500 0 0 0 6 19.500h12a1.500 1.500 0 0 0 1.500-1.500v-3"/>')}Unggah</label></div>
     <div role="status">${ktpPesan ? `<div class="${ktpPesan.jenis}">${ktpPesan.teks}</div>` : ''}</div>
     ${data.ktp ? '<button type="button" class="ktpfoto" id="ktpbesar" hidden><img id="ktpimg" alt="Foto KTP yang dilampirkan"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 8v5M8 10.5h5"/></svg>Perbesar foto</span></button>' : ''}`;
 }
@@ -1123,13 +1144,39 @@ function lihatFoto(src){
   addEventListener('hashchange', tutup);
   document.body.appendChild(d); d.showModal();
 }
+// Kamera dengan bingkai seukuran KTP. Yang dipakai hanya isi bingkai ditambah sedikit tepinya.
+function jepretKtp(){
+  const bawaan = () => { const i = document.getElementById('ktpkamera'); if (i) i.click(); };
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return bawaan();
+  const d = document.createElement('dialog'); d.id = 'jepret'; d.setAttribute('aria-label', 'Kamera KTP');
+  d.innerHTML = '<video playsinline muted autoplay></video><div class="pas" aria-hidden="true"><i></i></div><p role="status">Menyalakan kamera…</p><nav><button type="button" class="batal">Tutup</button><button type="button" class="bawaan">Pakai kamera HP</button><button type="button" class="ambil" disabled>Ambil foto</button></nav>';
+  const q = c => d.querySelector(c), video = q('video'), ambil = q('.ambil'), tutup = () => d.close(); let aliran = null;
+  d.onclose = () => { if (aliran) for (const t of aliran.getTracks()) t.stop(); video.srcObject = null; removeEventListener('hashchange', tutup); d.remove(); };
+  addEventListener('hashchange', tutup);
+  q('.batal').onclick = tutup; q('.bawaan').onclick = () => { d.close(); bawaan(); };
+  ambil.onclick = () => {
+    const v = video.getBoundingClientRect(), b = q('.pas').getBoundingClientRect(), W = video.videoWidth, H = video.videoHeight; if (!W) return;
+    const s = Math.max(v.width / W, v.height / H), tepi = b.width * .05, kiri = v.left + (v.width - W * s) / 2, atas = v.top + (v.height - H * s) / 2; // video memenuhi layar (cover)
+    const x0 = Math.max(0, (b.left - tepi - kiri) / s), y0 = Math.max(0, (b.top - tepi - atas) / s), x1 = Math.min(W, (b.right + tepi - kiri) / s), y1 = Math.min(H, (b.bottom + tepi - atas) / s);
+    const c = document.createElement('canvas'); c.width = Math.round(x1 - x0); c.height = Math.round(y1 - y0);
+    c.getContext('2d').drawImage(video, x0, y0, x1 - x0, y1 - y0, 0, 0, c.width, c.height);
+    ambil.disabled = true; c.toBlob(z => { d.close(); if (z) prosesKtp(new File([z], 'ktp.jpg', { type: 'image/jpeg' })); }, 'image/jpeg', .95);
+  };
+  document.body.appendChild(d); d.showModal();
+  navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 2560 }, height: { ideal: 1440 } } }).then(async a => {
+    if (!d.open) { for (const t of a.getTracks()) t.stop(); return; }
+    aliran = a; video.srcObject = a; await video.play();
+    a.getVideoTracks()[0].applyConstraints({ advanced: [{ focusMode: 'continuous' }] }).catch(() => {});
+    q('p').textContent = 'Paskan KTP di dalam bingkai. Pastikan tulisan tajam dan tidak terkena pantulan cahaya.'; ambil.disabled = false; ambil.focus();
+  }).catch(() => { if (!d.open) return; d.className = 'gagal'; q('p').textContent = 'Kamera berbingkai tidak dapat dipakai di sini. Tekan "Pakai kamera HP" untuk memotret dengan kamera bawaan, dengan KTP memenuhi layar.'; });
+}
 function gambarKtp(){ const k = document.getElementById('ktp'); if (k) { k.innerHTML = ktpHTML(); pasangKtp(); } }
 function pasangKtp(){
   for (const inp of document.querySelectorAll('#ktpfile, #ktpkamera')) {
     inp.onclick = () => { muatPembacaKtp().catch(() => {}); }; // mulai diambil selagi foto dipilih
     inp.onchange = () => { if (inp.files[0]) prosesKtp(inp.files[0]); };
   }
-  const del = document.getElementById('ktpdel'); if (del) del.onclick = () => { delete data.ktp; ktpPesan = null; save(); fotoKtp.rapikan(); gambarKtp(); };
+  const jepret = document.getElementById('ktpjepret'); if (jepret) jepret.onclick = () => { muatPembacaKtp().catch(() => {}); jepretKtp(); };
   const img = document.getElementById('ktpimg'); if (img) fotoKtp.ambil(data.ktp.id).then(f => { if (f && img.isConnected) { const b = document.getElementById('ktpbesar'); img.src = f; b.hidden = false; b.onclick = () => lihatFoto(f); } });
 }
 let ktpMuat = null;
@@ -1139,18 +1186,35 @@ function muatPembacaKtp(){
     document.head.appendChild(s);
   }));
 }
+// Foto apa adanya, diperkecil supaya PDF tetap ringan.
+async function kecilkanFoto(file){
+  const u = URL.createObjectURL(file);
+  try {
+    const i = new Image(); i.src = u; await i.decode();
+    const k = Math.min(1, 1400 / Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement('canvas'); c.width = Math.round(i.naturalWidth * k); c.height = Math.round(i.naturalHeight * k);
+    const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(i, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', .88);
+  } catch(e) { return ''; } finally { URL.revokeObjectURL(u); }
+}
 async function prosesKtp(file){
   const giliran = ++ktpGiliran, pesan = (jenis, teks, sibuk) => { ktpPesan = { jenis, teks, sibuk }; gambarKtp(); };
   let h = { nik: '', nama: '', lahir: '' }, gagalMuat = false;
+  const lama = data.ktp || {};
+  ktpPesan = { jenis: 'info', teks: 'Menyiapkan pembaca KTP…', sibuk: true };
+  // Fotonya langsung disimpan untuk PDF, terbaca atau tidak. Kalau terbaca, diganti dengan yang sudah diluruskan.
+  const asli = await kecilkanFoto(file); if (giliran !== ktpGiliran) return;
+  if (asli) data.ktp = { ...lama, id: fotoKtp.simpan(asli) }; else delete data.ktp;
+  save(); fotoKtp.rapikan();
+  const awal = { ps_nik: data.ps_nik || '', ps_nama: data.ps_nama || '', ps_lahir: data.ps_lahir || '' }; // yang diketik selagi KTP dibaca tidak ditimpa
   pesan('info', 'Menyiapkan pembaca KTP…', true);
   try { await muatPembacaKtp(); } catch(e) { gagalMuat = true; }
   if (giliran !== ktpGiliran) return;
-  if (!gagalMuat) { pesan('info', 'Membaca KTP… Mohon tunggu sebentar.', true); try { h = await bacaKTP(file); } catch(e) { console.warn('KTP tidak terbaca:', e); } }
+  if (!gagalMuat) { pesan('info', 'Membaca KTP… Biasanya 5 sampai 30 detik. Kolom lain dapat diisi selagi menunggu.', true); try { h = await bacaKTP(file); } catch(e) { console.warn('KTP tidak terbaca:', e); } }
   if (giliran !== ktpGiliran) return; // isian sudah diganti selagi KTP dibaca
   // Isian dari foto sebelumnya tidak boleh tertinggal kalau foto barunya milik orang lain.
-  const lama = data.ktp || {}, isi = (k, baru, dulu) => { if (baru) data[k] = baru; else if (dulu && data[k] === dulu) data[k] = ''; };
+  const isi = (k, baru, dulu) => { if ((data[k] || '') !== awal[k]) return; if (baru) data[k] = baru; else if (dulu && data[k] === dulu) data[k] = ''; };
   isi('ps_nik', h.nik, lama.nik); isi('ps_nama', h.nama, lama.nama); isi('ps_lahir', h.lahir, lama.lahir);
-  if (h.foto) data.ktp = { id: fotoKtp.simpan(h.foto), nik: h.nik, nama: h.nama, lahir: h.lahir }; else delete data.ktp;
+  if (h.foto || data.ktp) data.ktp = { id: h.foto ? fotoKtp.simpan(h.foto) : data.ktp.id, nik: h.nik, nama: h.nama, lahir: h.lahir };
   save(); fotoKtp.rapikan();
   const manual = 'Silakan ketik NIK dan nama secara manual.';
   if (gagalMuat) ktpPesan = { jenis: 'note', teks: `<b>Pembaca KTP tidak dapat dimuat.</b> Periksa koneksi internet, lalu coba lagi. ${manual}` };
@@ -1598,7 +1662,7 @@ async function generate(){
     const who = (data.ps_nama||'peserta').replace(/[^A-Za-z0-9\u00C0-\u024F _-]/g,'').trim();
     const tgl = data.kj_tanggal || '';
     document.getElementById('pv').innerHTML = `
-      <div class="info" style="margin-bottom:12px"><b>Ketiga dokumen berhasil dibuat!</b>${adaKtp ? ' Foto KTP dilampirkan pada halaman 4.' : PAKAI_KTP && data.ktp ? ' Foto KTP tidak ditemukan di perangkat ini sehingga tidak dilampirkan.' : ''}<br><b>Setelah itu:</b> lengkapi berkas persyaratan lainnya, lalu unggah semuanya ke <b>SIPP</b> atau, sebagai alternatif, kirim lewat <b>email</b>. Tombolnya ada di <b>Beranda</b>, bagian <b>Lengkapi dokumen</b>. Batas waktunya maksimal 2x24 jam setelah kecelakaan.</div>
+      <div class="info" style="margin-bottom:12px"><b>Ketiga dokumen berhasil dibuat!</b>${!adaKtp && PAKAI_KTP && data.ktp ? ' Foto KTP tidak ditemukan di perangkat ini sehingga tidak dilampirkan.' : ''}<br><b>Setelah itu:</b> lengkapi berkas persyaratan lainnya, lalu unggah semuanya ke <b>SIPP</b> atau, sebagai alternatif, kirim lewat <b>email</b>. Tombolnya ada di <b>Beranda</b>, bagian <b>Lengkapi dokumen</b>. Batas waktunya maksimal 2x24 jam setelah kecelakaan.</div>
       <button type="button" class="btn pri" id="unduh">⬇ Download</button>
       <div class="hint" id="dlmsg" role="status" style="min-height:1em"></div><div class="hint" id="rwinfo" role="status"></div>`;
     const catatan = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), nama: data.ps_nama || 'Peserta', kejadian: tgl, file: `Formulir JKK - ${who} - ${tgl}.pdf`, pdf: pdfAll };
